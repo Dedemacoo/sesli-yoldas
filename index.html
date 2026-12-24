@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <style>
@@ -46,7 +46,7 @@
   --ink-secondary: #cbd5e1;
   --ink-muted: #94a3b8;
 
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --radius-xs: 10px;
   --radius-sm: 14px;
   --radius-md: 20px;
@@ -78,7 +78,8 @@ body.high-contrast .a11y-btn.active,
 body.high-contrast .cam-btn.active,
 body.high-contrast .ar-btn,
 body.high-contrast .filter-pill.active,
-body.high-contrast .btn-amber {
+body.high-contrast .btn-amber,
+body.high-contrast .lang-opt.active {
   background: #ffea00 !important;
   color: #000000 !important;
   border-color: #ffea00 !important;
@@ -182,6 +183,36 @@ button { font-family: inherit; }
 }
 .a11y-btn:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.3); }
 .a11y-btn.active { background: var(--amber); border-color: var(--amber); color: #02153a; font-weight: 800; box-shadow: 0 0 18px var(--amber-glow); }
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-opt {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.lang-opt:hover { color: #ffffff; }
+.lang-opt.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #02153a;
+  font-weight: 800;
+  box-shadow: 0 0 14px var(--amber-glow);
+}
 
 .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
 .eq-bars i { display: block; width: 2.5px; height: 4px; border-radius: 2px; background: currentColor; }
@@ -580,7 +611,7 @@ button { font-family: inherit; }
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Ana İçeriğe Atla</a>
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Ana İçeriğe Atla</a>
 
   <!-- Animasyonlu Aurora & Cam Arka Plan -->
   <div class="ambient-bg" aria-hidden="true">
@@ -590,28 +621,35 @@ button { font-family: inherit; }
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Stüdyo Kalitesinde Doğal Türkçe Ses Dosyası -->
+  <!-- Stüdyo Kalitesinde Doğal Ses Dosyası (TR / EN / DE / FR / JA Gemini 3.8 TTS) -->
   <audio id="narrationAudio" preload="metadata" src="assets/audio/yoldas-tanitim-gemini.mp3"></audio>
 
-  <!-- 1. Sade Erişilebilirlik ve Doğal Ses Çubuğu -->
-  <aside class="a11y-ribbon" aria-label="Erişilebilirlik ve Doğal Sesli Anlatım Araçları">
+  <!-- 1. Sade Erişilebilirlik, Doğal Ses ve Dil Çubuğu -->
+  <aside class="a11y-ribbon" aria-label="Erişilebilirlik ve Doğal Sesli Anlatım Araçları" data-i18n-aria="a11y_ribbon_aria">
     <div class="container a11y-inner">
       <div class="ribbon-status">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Yerli Yardımcı Teknoloji &bull; WCAG 2.1 AA Erişilebilir</span>
+        <span data-i18n="ribbon_status">Yerli Yardımcı Teknoloji • WCAG 2.1 AA Erişilebilir</span>
       </div>
 
       <div class="a11y-controls">
-        <button id="readOverviewBtn" class="a11y-btn" type="button" aria-pressed="false" aria-label="Site tanıtımını doğal Türkçe insan sesiyle dinle">
+        <button id="readOverviewBtn" class="a11y-btn" type="button" aria-pressed="false" aria-label="Site tanıtımını doğal Türkçe insan sesiyle dinle" data-i18n-aria="listen_top_aria">
           <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="a11y-label">Sesli Dinle</span>
         </button>
-        <button id="contrastToggle" class="a11y-btn" type="button" aria-pressed="false" aria-label="Yüksek kontrast modunu aç veya kapat">
-          <span>Yüksek Kontrast</span>
+        <button id="contrastToggle" class="a11y-btn" type="button" aria-pressed="false" aria-label="Yüksek kontrast modunu aç veya kapat" data-i18n-aria="contrast_aria">
+          <span data-i18n="contrast_btn">Yüksek Kontrast</span>
         </button>
-        <button id="fontToggle" class="a11y-btn" type="button" aria-pressed="false" aria-label="Yazı boyutunu büyüt veya küçült">
-          <span>Büyük Yazı (A+)</span>
+        <button id="fontToggle" class="a11y-btn" type="button" aria-pressed="false" aria-label="Yazı boyutunu büyüt veya küçült" data-i18n-aria="font_aria">
+          <span data-i18n="font_btn">Büyük Yazı (A+)</span>
         </button>
+        <div class="lang-switch" role="group" aria-label="Dil Seçimi / Language Selection">
+          <button type="button" class="lang-opt active" data-lang="tr" aria-pressed="true" aria-label="Türkçe">TR</button>
+          <button type="button" class="lang-opt" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+          <button type="button" class="lang-opt" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
+          <button type="button" class="lang-opt" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button>
+          <button type="button" class="lang-opt" data-lang="ja" aria-pressed="false" aria-label="日本語">JA</button>
+        </div>
       </div>
     </div>
   </aside>
@@ -619,29 +657,29 @@ button { font-family: inherit; }
   <!-- 2. Yüzen Glass Navigasyon -->
   <header class="glass-header" role="banner">
     <div class="container">
-      <nav class="navbar-shell" role="navigation" aria-label="Ana Menü">
-        <a href="#hero" class="nav-brand" aria-label="Sesli Yoldaş Ana Sayfa">
-          <img src="assets/img/logo-icon.png" alt="Sesli Yoldaş Amblemi" class="nav-logo-img">
+      <nav class="navbar-shell" role="navigation" aria-label="Ana Menü" data-i18n-aria="nav_aria">
+        <a href="#hero" class="nav-brand" aria-label="Sesli Yoldaş Ana Sayfa" data-i18n-aria="brand_aria">
+          <img src="assets/img/logo-icon.png" alt="Sesli Yoldaş Amblemi" data-i18n-alt="logo_alt" class="nav-logo-img">
           <div class="brand-wordmark">
             <span class="brand-title">SESLİ <span>YOLDAŞ</span></span>
-            <span class="brand-sub">Türkçe Konuşan Akıllı Gözlük</span>
+            <span class="brand-sub" data-i18n="brand_sub">Türkçe Konuşan Akıllı Gözlük</span>
           </div>
         </a>
 
         <ul class="nav-menu" id="navMenu">
-          <li><a href="#vitrin-3d" class="nav-link">3D Vitrin</a></li>
-          <li><a href="#ozellikler" class="nav-link">Özellikler</a></li>
-          <li><a href="#hakkinda" class="nav-link">Hakkımızda</a></li>
-          <li><a href="#sss" class="nav-link">S.S.S.</a></li>
-          <li><a href="#iletisim" class="nav-link">Ekip &amp; İletişim</a></li>
+          <li><a href="#vitrin-3d" class="nav-link" data-i18n="nav_3d">3D Vitrin</a></li>
+          <li><a href="#ozellikler" class="nav-link" data-i18n="nav_features">Özellikler</a></li>
+          <li><a href="#hakkinda" class="nav-link" data-i18n="nav_about">Hakkımızda</a></li>
+          <li><a href="#sss" class="nav-link" data-i18n="nav_faq">S.S.S.</a></li>
+          <li><a href="#iletisim" class="nav-link" data-i18n="nav_contact">Ekip &amp; İletişim</a></li>
         </ul>
 
         <div class="nav-right">
           <a href="#iletisim" class="nav-cta">
-            <span>İletişime Geç</span>
+            <span data-i18n="nav_cta">İletişime Geç</span>
             <svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a>
-          <button id="mobileMenuToggle" class="mobile-toggle" type="button" aria-label="Menüyü Aç veya Kapat" aria-expanded="false">
+          <button id="mobileMenuToggle" class="mobile-toggle" type="button" aria-label="Menüyü Aç veya Kapat" data-i18n-aria="mobile_menu_aria" aria-expanded="false">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           </button>
         </div>
@@ -656,22 +694,22 @@ button { font-family: inherit; }
         <div class="reveal visible">
           <div class="hero-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Telefonsuz 4G LTE &bull; GPS &bull; IP65 &bull; 180° Sensör</span>
+            <span data-i18n="hero_pill">Telefonsuz 4G LTE • GPS • IP65 • 180° Sensör</span>
           </div>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title" data-i18n-html="hero_title">
             Görünmeyeni Görünür,<br>
             <span class="gradient-text">Duyulmayanı Anlaşılır</span> Kılıyoruz.
           </h1>
 
-          <p class="hero-desc">
+          <p class="hero-desc" data-i18n-html="hero_desc">
             Görme engelli ve az gören bireylerin dış dünyayla bağını güçlendiren <strong>Sesli Yoldaş</strong>;
             180° internetsiz engel algılama, 12 MP kamera destekli Türkçe çevre ve yazı okuma, hibrit ses aktarımı ve aile güvenlik ağını tek bir hafif akıllı gözlükte birleştirir.
           </p>
 
           <div class="hero-actions">
             <a href="#vitrin-3d" class="btn-primary">
-              <span>360° 3D Olarak İncele</span>
+              <span data-i18n="hero_btn_3d">360° 3D Olarak İncele</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </a>
             <button id="heroListenBtn" class="btn-glass" type="button" aria-pressed="false">
@@ -681,24 +719,25 @@ button { font-family: inherit; }
           </div>
 
           <div class="hero-badges">
-            <span class="hero-badge-item"><svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Eller Serbest Kullanım</span>
-            <span class="hero-badge-item"><svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Doğal Türkçe Yapay Zekâ</span>
-            <span class="hero-badge-item"><svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Manyetik Şarj &amp; IP65</span>
+            <span class="hero-badge-item"><svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="hero_badge_1">Eller Serbest Kullanım</span></span>
+            <span class="hero-badge-item"><svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="hero_badge_2">Doğal Türkçe Yapay Zekâ</span></span>
+            <span class="hero-badge-item"><svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="hero_badge_3">Manyetik Şarj &amp; IP65</span></span>
           </div>
         </div>
 
         <div class="hero-visual-wrap reveal reveal-delay-1 visible">
           <div class="hero-glow-ring" aria-hidden="true"></div>
           <div class="glass-card hero-glass-frame">
-            <div class="hero-3d-stage" aria-label="Sesli Yoldaş Titanyum akıllı gözlük 360 derece dönen 3D vitrin">
+            <div class="hero-3d-stage" aria-label="Sesli Yoldaş Titanyum akıllı gözlük 360 derece dönen 3D vitrin" data-i18n-aria="hero_3d_stage_aria">
               <div class="hero-3d-tag">
                 <span class="pulse-dot" aria-hidden="true"></span>
-                <span>3D Canlı Vitrin &bull; Titanyum + TR90</span>
+                <span data-i18n="hero_3d_tag">3D Canlı Vitrin • Titanyum + TR90</span>
               </div>
               <model-viewer
                 id="heroSpinViewer"
                 src="models/yoldas_titanyum_tr90.glb"
                 alt="Sesli Yoldaş Titanyum + TR90 akıllı gözlük kendi etrafında dönen 3D vitrin"
+                data-i18n-alt="hero_viewer_alt"
                 auto-rotate
                 auto-rotate-delay="0"
                 rotation-per-second="24deg"
@@ -712,12 +751,12 @@ button { font-family: inherit; }
                 interaction-prompt="none"
                 loading="eager"
               ></model-viewer>
-              <a href="#vitrin-3d" class="hero-3d-more">Detaylı 3D İncele &rarr;</a>
+              <a href="#vitrin-3d" class="hero-3d-more" data-i18n="hero_3d_more">Detaylı 3D İncele →</a>
             </div>
             <div class="hero-mini-grid">
-              <div class="hero-mini-pill"><strong>180° Sensör</strong><span>Çift Lazer + IP67 US</span></div>
-              <div class="hero-mini-pill"><strong>12 MP + AI</strong><span>Anlık Sahne &amp; OCR</span></div>
-              <div class="hero-mini-pill"><strong>4G + GPS</strong><span>Acil Aile Konumu</span></div>
+              <div class="hero-mini-pill"><strong data-i18n="mini_1_t">180° Sensör</strong><span data-i18n="mini_1_s">Çift Lazer + IP67 US</span></div>
+              <div class="hero-mini-pill"><strong data-i18n="mini_2_t">12 MP + AI</strong><span data-i18n="mini_2_s">Anlık Sahne &amp; OCR</span></div>
+              <div class="hero-mini-pill"><strong data-i18n="mini_3_t">4G + GPS</strong><span data-i18n="mini_3_s">Acil Aile Konumu</span></div>
             </div>
           </div>
         </div>
@@ -725,56 +764,56 @@ button { font-family: inherit; }
     </section>
 
     <!-- 4. Animasyonlu Metrik Şeridi -->
-    <section class="metrics-section" aria-label="Temel Teknik Göstergeler">
+    <section class="metrics-section" aria-label="Temel Teknik Göstergeler" data-i18n-aria="metrics_aria">
       <div class="container metrics-grid">
         <div class="glass-card metric-tile reveal">
           <div class="metric-val">30 ms</div>
-          <div class="metric-label">İnternetsiz Yerel Engel Refleksi</div>
+          <div class="metric-label" data-i18n="metric_1">İnternetsiz Yerel Engel Refleksi</div>
         </div>
         <div class="glass-card metric-tile reveal reveal-delay-1">
           <div class="metric-val">~50 g</div>
-          <div class="metric-label">Grade-5 Titanyum + TR90 Hedefi</div>
+          <div class="metric-label" data-i18n="metric_2">Grade-5 Titanyum + TR90 Hedefi</div>
         </div>
         <div class="glass-card metric-tile reveal reveal-delay-2">
           <div class="metric-val">180°</div>
-          <div class="metric-label">Ön Lazer + Simetrik Ultrasonik Tarama</div>
+          <div class="metric-label" data-i18n="metric_3">Ön Lazer + Simetrik Ultrasonik Tarama</div>
         </div>
         <div class="glass-card metric-tile reveal reveal-delay-3">
           <div class="metric-val">IP65</div>
-          <div class="metric-label">Yağmur Koruması &amp; 4-Pin Manyetik Şarj</div>
+          <div class="metric-label" data-i18n="metric_4">Yağmur Koruması &amp; 4-Pin Manyetik Şarj</div>
         </div>
       </div>
     </section>
 
     <!-- 5. 360° İnteraktif 3D Ürün Vitrini -->
-    <section id="vitrin-3d" class="section" aria-label="360 Derece İnteraktif 3D Ürün Vitrini">
+    <section id="vitrin-3d" class="section" aria-label="360 Derece İnteraktif 3D Ürün Vitrini" data-i18n-aria="showcase_aria">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">360° İnteraktif Donanım İnceleme</span>
-          <h2 class="section-title">Yoldaş’ı Üç Boyutlu Olarak Keşfedin</h2>
-          <p class="section-subtitle">
+          <span class="section-kicker" data-i18n="showcase_kicker">360° İnteraktif Donanım İnceleme</span>
+          <h2 class="section-title" data-i18n="showcase_title">Yoldaş’ı Üç Boyutlu Olarak Keşfedin</h2>
+          <p class="section-subtitle" data-i18n="showcase_subtitle">
             Seri üretim Titanyum + TR90 tasarımımızı, çalışan demo prototipimizi, dokunsal manyetik şarj istasyonumuzu ve insan yüzündeki gerçek duruşunu döndürerek inceleyin.
           </p>
         </div>
 
         <div class="showcase-grid reveal">
           <div class="glass-card stage-card">
-            <div class="stage-hint">Sürükle: 360° Döndür &bull; Kaydır: Yakınlaştır</div>
+            <div class="stage-hint" data-i18n="stage_hint">Sürükle: 360° Döndür • Kaydır: Yakınlaştır</div>
             <model-viewer id="yoldasViewer" src="models/yoldas_titanyum_tr90.glb" alt="Sesli Yoldaş Titanyum + TR90 Akıllı Gözlük 3D Modeli" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg" shadow-intensity="1.15" shadow-softness="0.85" exposure="1.15" environment-image="neutral" tone-mapping="aces" camera-orbit="-28deg 78deg auto" min-camera-orbit="auto auto 0.14m" max-camera-orbit="auto auto 0.85m" interaction-prompt="none" ar ar-modes="webxr scene-viewer quick-look">
-              <button slot="ar-button" class="ar-btn" type="button">Masanda Gör (AR)</button>
+              <button slot="ar-button" class="ar-btn" type="button" data-i18n="ar_btn">Masanda Gör (AR)</button>
             </model-viewer>
             <div class="loading-bar" id="loadingBar" aria-hidden="true"><div class="loading-fill" id="loadingFill"></div></div>
-            <div class="camera-bar" role="group" aria-label="3D Kamera Açı Seçenekleri">
-              <button type="button" class="cam-btn active" data-orbit="-28deg 78deg auto">Ön 3/4</button>
-              <button type="button" class="cam-btn" data-orbit="0deg 85deg auto">Tam Ön</button>
-              <button type="button" class="cam-btn" data-orbit="88deg 82deg 0.24m">YOLDAŞ Logo</button>
-              <button type="button" class="cam-btn" data-orbit="0deg 12deg auto">Üstten Ergonomi</button>
-              <button type="button" class="cam-btn" data-orbit="25deg 162deg auto">Alttan Pogo-Pin</button>
+            <div class="camera-bar" role="group" aria-label="3D Kamera Açı Seçenekleri" data-i18n-aria="cam_bar_aria">
+              <button type="button" class="cam-btn active" data-orbit="-28deg 78deg auto" data-i18n="cam_34">Ön 3/4</button>
+              <button type="button" class="cam-btn" data-orbit="0deg 85deg auto" data-i18n="cam_front">Tam Ön</button>
+              <button type="button" class="cam-btn" data-orbit="88deg 82deg 0.24m" data-i18n="cam_logo">YOLDAŞ Logo</button>
+              <button type="button" class="cam-btn" data-orbit="0deg 12deg auto" data-i18n="cam_top">Üstten Ergonomi</button>
+              <button type="button" class="cam-btn" data-orbit="25deg 162deg auto" data-i18n="cam_bottom">Alttan Pogo-Pin</button>
               <button type="button" class="cam-btn" id="toggleRotateBtn">Dönüşü Durdur</button>
             </div>
           </div>
 
-          <aside class="glass-card panel-3d" aria-label="3D Model Seçimi ve Teknik Özellikler">
+          <aside class="glass-card panel-3d" aria-label="3D Model Seçimi ve Teknik Özellikler" data-i18n-aria="panel_3d_aria">
             <div>
               <div class="model-eyebrow" id="modelEyebrow">SERİ ÜRETİM AMİRAL GEMİSİ</div>
               <h3 class="model-title" id="modelTitle">YOLDAŞ Titanyum + TR90</h3>
@@ -782,23 +821,23 @@ button { font-family: inherit; }
             </div>
 
             <div>
-              <div class="selector-label">3D Model Seçin</div>
-              <div class="model-tabs" role="tablist" aria-label="3D Ürün Modelleri">
+              <div class="selector-label" data-i18n="selector_label">3D Model Seçin</div>
+              <div class="model-tabs" role="tablist" aria-label="3D Ürün Modelleri" data-i18n-aria="model_tabs_aria">
                 <button type="button" class="model-tab active" role="tab" aria-selected="true" data-model="titanyum">
-                  <div><span class="tab-title">Titanyum + TR90 Hibrit</span><span class="tab-sub">Seri üretim hedefi &bull; Grade-5 Titanyum + eSIM</span></div>
+                  <div><span class="tab-title" data-i18n="tab_ti_title">Titanyum + TR90 Hibrit</span><span class="tab-sub" data-i18n="tab_ti_sub">Seri üretim hedefi • Grade-5 Titanyum + eSIM</span></div>
                   <span class="tab-pill">~50g</span>
                 </button>
                 <button type="button" class="model-tab" role="tab" aria-selected="false" data-model="demo">
-                  <div><span class="tab-title">Demo Siyah (MJF PA12)</span><span class="tab-sub">Çalışan Demo Prototipi &bull; Nano-SIM + IP65</span></div>
-                  <span class="tab-pill">Demo</span>
+                  <div><span class="tab-title" data-i18n="tab_demo_title">Demo Siyah (MJF PA12)</span><span class="tab-sub" data-i18n="tab_demo_sub">Çalışan Demo Prototipi • Nano-SIM + IP65</span></div>
+                  <span class="tab-pill" data-i18n="tab_demo_pill">Demo</span>
                 </button>
                 <button type="button" class="model-tab" role="tab" aria-selected="false" data-model="dock">
-                  <div><span class="tab-title">Manyetik Şarj İstasyonu</span><span class="tab-sub">4-Pin Altın Pogo-Pin &bull; Dokunsal Masaüstü Dock</span></div>
-                  <span class="tab-pill">Dock</span>
+                  <div><span class="tab-title" data-i18n="tab_dock_title">Manyetik Şarj İstasyonu</span><span class="tab-sub" data-i18n="tab_dock_sub">4-Pin Altın Pogo-Pin • Dokunsal Masaüstü Dock</span></div>
+                  <span class="tab-pill" data-i18n="tab_dock_pill">Dock</span>
                 </button>
                 <button type="button" class="model-tab" role="tab" aria-selected="false" data-model="head">
-                  <div><span class="tab-title">İnsan Yüzünde Görünüm</span><span class="tab-sub">Gerçek 3D Antropometrik Yüz &bull; Ergonomi &amp; Duruş</span></div>
-                  <span class="tab-pill">Yüzde</span>
+                  <div><span class="tab-title" data-i18n="tab_head_title">İnsan Yüzünde Görünüm</span><span class="tab-sub" data-i18n="tab_head_sub">Gerçek 3D Antropometrik Yüz • Ergonomi &amp; Duruş</span></div>
+                  <span class="tab-pill" data-i18n="tab_head_pill">Yüzde</span>
                 </button>
               </div>
             </div>
@@ -817,9 +856,9 @@ button { font-family: inherit; }
     <section id="ozellikler" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">Akıllı Donanım &amp; Yapay Zekâ</span>
-          <h2 class="section-title">Bağımsız Yaşam İçin Tasarlandı</h2>
-          <p class="section-subtitle">
+          <span class="section-kicker" data-i18n="feat_kicker">Akıllı Donanım &amp; Yapay Zekâ</span>
+          <h2 class="section-title" data-i18n="feat_title">Bağımsız Yaşam İçin Tasarlandı</h2>
+          <p class="section-subtitle" data-i18n="feat_subtitle">
             Bütün işlemci, sensör, kamera ve hücresel bağlantı birimlerini zarif gözlük saplarına sığdıran eksiksiz yardımcı teknoloji ekosistemi.
           </p>
         </div>
@@ -827,34 +866,34 @@ button { font-family: inherit; }
         <div class="bento-grid">
           <article class="glass-card bento-card bento-wide reveal">
             <div class="bento-icon"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
-            <h3>180° İnternetsiz Engel Koruması</h3>
-            <p>Çift ön lazer ToF ve simetrik sol/sağ IP67 kapalı ultrasonik sensör katmanı, internet bağlantısına ihtiyaç duymadan baş ve göğüs hizasındaki engelleri 30 milisaniye içinde yerel titreşimle bildirir.</p>
-            <span class="bento-tag">Çevrimdışı Güvenlik Katmanı</span>
+            <h3 data-i18n="feat_1_title">180° İnternetsiz Engel Koruması</h3>
+            <p data-i18n="feat_1_desc">Çift ön lazer ToF ve simetrik sol/sağ IP67 kapalı ultrasonik sensör katmanı, internet bağlantısına ihtiyaç duymadan baş ve göğüs hizasındaki engelleri 30 milisaniye içinde yerel titreşimle bildirir.</p>
+            <span class="bento-tag" data-i18n="feat_1_tag">Çevrimdışı Güvenlik Katmanı</span>
           </article>
 
           <article class="glass-card bento-card bento-wide reveal reveal-delay-1">
             <div class="bento-icon"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></div>
-            <h3>Telefonsuz 4G LTE, Wi-Fi 6 &amp; GPS Rehberlik</h3>
-            <p>Gözlük sapına entegre SIM kart, Wi-Fi ve GPS modülü sayesinde telefonunuz yanınızda olmasa bile “En yakın eczaneye götür” komutuyla adım adım Türkçe sesli navigasyon sunar.</p>
-            <span class="bento-tag">Tam Bağımsız Bağlantı</span>
+            <h3 data-i18n="feat_2_title">Telefonsuz 4G LTE, Wi-Fi 6 &amp; GPS Rehberlik</h3>
+            <p data-i18n="feat_2_desc">Gözlük sapına entegre SIM kart, Wi-Fi ve GPS modülü sayesinde telefonunuz yanınızda olmasa bile “En yakın eczaneye götür” komutuyla adım adım Türkçe sesli navigasyon sunar.</p>
+            <span class="bento-tag" data-i18n="feat_2_tag">Tam Bağımsız Bağlantı</span>
           </article>
 
           <article class="glass-card bento-card reveal">
             <div class="bento-icon"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
-            <h3>12 MP Kamera &amp; Türkçe OCR</h3>
-            <p>Otobüs duraklarını, sokak tabelalarını, ilaç kutularını, fiyat etiketlerini ve belgeleri göz hizasından okuyup akıcı Türkçe seslendirir.</p>
+            <h3 data-i18n="feat_3_title">12 MP Kamera &amp; Türkçe OCR</h3>
+            <p data-i18n="feat_3_desc">Otobüs duraklarını, sokak tabelalarını, ilaç kutularını, fiyat etiketlerini ve belgeleri göz hizasından okuyup akıcı Türkçe seslendirir.</p>
           </article>
 
           <article class="glass-card bento-card reveal reveal-delay-1">
             <div class="bento-icon"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg></div>
-            <h3>Hibrit Ses + Kemik İletimi</h3>
-            <p>Sol kulaklıktan gürültülü sokakta bile kristal netliğinde sesli rehberlik, sağ kemik iletimli üniteden dış sesleri kapatmadan anlık uyarı.</p>
+            <h3 data-i18n="feat_4_title">Hibrit Ses + Kemik İletimi</h3>
+            <p data-i18n="feat_4_desc">Sol kulaklıktan gürültülü sokakta bile kristal netliğinde sesli rehberlik, sağ kemik iletimli üniteden dış sesleri kapatmadan anlık uyarı.</p>
           </article>
 
           <article class="glass-card bento-card reveal reveal-delay-2">
             <div class="bento-icon"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
-            <h3>IP65 &amp; “Kayboldum” Aile Ağı</h3>
-            <p>Açık deliksiz manyetik pogo-pin ile yağmurda güvenle kullanılır; acil durumda tek komutla aile yakınlarına canlı GPS konumu ve fotoğraf iletir.</p>
+            <h3 data-i18n="feat_5_title">IP65 &amp; “Kayboldum” Aile Ağı</h3>
+            <p data-i18n="feat_5_desc">Açık deliksiz manyetik pogo-pin ile yağmurda güvenle kullanılır; acil durumda tek komutla aile yakınlarına canlı GPS konumu ve fotoğraf iletir.</p>
           </article>
         </div>
       </div>
@@ -865,23 +904,23 @@ button { font-family: inherit; }
       <div class="container">
         <div class="glass-card about-glass reveal">
           <div class="about-img-wrap">
-            <img src="assets/img/about-brand.jpg" alt="Sesli Yoldaş Kurumsal Marka Görseli">
+            <img src="assets/img/about-brand.jpg" alt="Sesli Yoldaş Kurumsal Marka Görseli" data-i18n-alt="about_img_alt">
           </div>
           <div class="about-content">
-            <span class="section-kicker">Misyonumuz</span>
-            <h2>Eller Serbest, Anlaşılır ve Güvenli Bir Günlük Yaşam</h2>
-            <p>
+            <span class="section-kicker" data-i18n="about_kicker">Misyonumuz</span>
+            <h2 data-i18n="about_title">Eller Serbest, Anlaşılır ve Güvenli Bir Günlük Yaşam</h2>
+            <p data-i18n-html="about_p1">
               <strong>Sesli Yoldaş</strong>, görme engelli ve az gören bireylerin dış dünyayla kurduğu bağı güçlendirmek amacıyla geliştirilen
               yerli bir yardımcı teknoloji projesidir. Çevreyi doğrudan kullanıcının bakış açısından algılayarak günlük yaşamda ihtiyaç duyulan bilgiyi anlık, doğru ve yalın Türkçe ile aktarır.
             </p>
-            <p>
+            <p data-i18n="about_p2">
               Bel çantası veya elde telefon tutma zorunluluğunu tamamen ortadan kaldıran hafif ergonomisi ve kemik iletimli hibrit ses mimarisi sayesinde kullanıcılar trafik seslerini doğal biçimde duymaya devam eder, baston kullanımı ve denge korunur.
             </p>
             <ul class="check-grid">
-              <li><svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Tamamen Türkçe Sesli Arayüz</span></li>
-              <li><svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Telefonsuz 4G + Wi-Fi + GPS</span></li>
-              <li><svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7 Katmanlı IP65 Su Koruması</span></li>
-              <li><svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>WCAG 2.1 AA Erişilebilirlik</span></li>
+              <li><svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="about_c1">Tamamen Türkçe Sesli Arayüz</span></li>
+              <li><svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="about_c2">Telefonsuz 4G + Wi-Fi + GPS</span></li>
+              <li><svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="about_c3">7 Katmanlı IP65 Su Koruması</span></li>
+              <li><svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="about_c4">WCAG 2.1 AA Erişilebilirlik</span></li>
             </ul>
           </div>
         </div>
@@ -892,35 +931,35 @@ button { font-family: inherit; }
     <section id="sss" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">Destek &amp; Bilgi</span>
-          <h2 class="section-title">Sıkça Sorulan Sorular</h2>
-          <p class="section-subtitle">Kullanım, donanım dayanıklılığı, satın alma ve yatırım süreçleri hakkında en çok merak edilenler.</p>
+          <span class="section-kicker" data-i18n="faq_kicker">Destek &amp; Bilgi</span>
+          <h2 class="section-title" data-i18n="faq_title">Sıkça Sorulan Sorular</h2>
+          <p class="section-subtitle" data-i18n="faq_subtitle">Kullanım, donanım dayanıklılığı, satın alma ve yatırım süreçleri hakkında en çok merak edilenler.</p>
         </div>
 
         <div class="faq-list reveal">
           <div class="glass-card faq-item open">
-            <button class="faq-btn" type="button" aria-expanded="true"><span>1. Gözlüğü kullanırken elime ayrıca telefon almam gerekir mi?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel">Hayır. İşlemci, 4G SIM / Wi-Fi 6, dahili GPS, 12 MP kamera, sensörler ve mikrofonlar gözlük saplarına entegredir. Telefonunuz yanınızda olmasa bile tüm özellikleri sesli komutlarla yönetebilirsiniz.</div></div></div>
+            <button class="faq-btn" type="button" aria-expanded="true"><span data-i18n="faq_1_q">1. Gözlüğü kullanırken elime ayrıca telefon almam gerekir mi?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel" data-i18n="faq_1_a">Hayır. İşlemci, 4G SIM / Wi-Fi 6, dahili GPS, 12 MP kamera, sensörler ve mikrofonlar gözlük saplarına entegredir. Telefonunuz yanınızda olmasa bile tüm özellikleri sesli komutlarla yönetebilirsiniz.</div></div></div>
           </div>
 
           <div class="glass-card faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false"><span>2. Hibrit ses sistemi çevredeki trafik ve insan seslerini kapatır mı?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel">Hayır. Sağ taraftaki kemik iletimli transdüser kulak kanalını açık bırakarak anlık titreşimli engel uyarısı verirken, sol taraftaki ergonomik kulaklık gürültülü sokaklarda dahi Türkçe rehberliği net duymanızı sağlar.</div></div></div>
+            <button class="faq-btn" type="button" aria-expanded="false"><span data-i18n="faq_2_q">2. Hibrit ses sistemi çevredeki trafik ve insan seslerini kapatır mı?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel" data-i18n="faq_2_a">Hayır. Sağ taraftaki kemik iletimli transdüser kulak kanalını açık bırakarak anlık titreşimli engel uyarısı verirken, sol taraftaki ergonomik kulaklık gürültülü sokaklarda dahi Türkçe rehberliği net duymanızı sağlar.</div></div></div>
           </div>
 
           <div class="glass-card faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false"><span>3. Yakın engel algılama internet olmadan çalışır mı?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel">Evet. Çift ön lazer ToF ve simetrik sol/sağ IP67 ultrasonik sensörler tamamen cihaz üzerinde yerel olarak çalışır ve internet kesilse bile 30 ms içinde engel uyarısı verir.</div></div></div>
+            <button class="faq-btn" type="button" aria-expanded="false"><span data-i18n="faq_3_q">3. Yakın engel algılama internet olmadan çalışır mı?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel" data-i18n="faq_3_a">Evet. Çift ön lazer ToF ve simetrik sol/sağ IP67 ultrasonik sensörler tamamen cihaz üzerinde yerel olarak çalışır ve internet kesilse bile 30 ms içinde engel uyarısı verir.</div></div></div>
           </div>
 
           <div class="glass-card faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false"><span>4. Yağmurlu havalarda kullanılabilir mi ve nasıl şarj edilir?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel">Evet. Gözlükte açık USB girişi bulunmaz; 7 katmanlı IP54/IP65 su yalıtımı ve 4-pin altın manyetik pogo-pin kullanılır. Gözlüğü dokunsal masaüstü şarj istasyonuna bırakmanız yeterlidir.</div></div></div>
+            <button class="faq-btn" type="button" aria-expanded="false"><span data-i18n="faq_4_q">4. Yağmurlu havalarda kullanılabilir mi ve nasıl şarj edilir?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel" data-i18n="faq_4_a">Evet. Gözlükte açık USB girişi bulunmaz; 7 katmanlı IP54/IP65 su yalıtımı ve 4-pin altın manyetik pogo-pin kullanılır. Gözlüğü dokunsal masaüstü şarj istasyonuna bırakmanız yeterlidir.</div></div></div>
           </div>
 
           <div class="glass-card faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false"><span>5. Satın alma, detaylı proje bilgisi veya yatırım görüşmesi için nasıl ulaşabilirim?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel">Ön sipariş ve satın alma süreçleri için Satın Alma Departmanımıza, proje hakkında detaylı teknik bilgi ve yatırım görüşmeleri için Kurucu Geliştirici Ekibimize hemen aşağıdaki <a href="#iletisim" class="faq-link">Ekip &amp; İletişim</a> bölümünden tek tıkla ulaşabilirsiniz.</div></div></div>
+            <button class="faq-btn" type="button" aria-expanded="false"><span data-i18n="faq_5_q">5. Satın alma, detaylı proje bilgisi veya yatırım görüşmesi için nasıl ulaşabilirim?</span><svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <div class="faq-panel-wrap"><div class="faq-panel-inner"><div class="faq-panel" data-i18n-html="faq_5_a">Ön sipariş ve satın alma süreçleri için Satın Alma Departmanımıza, proje hakkında detaylı teknik bilgi ve yatırım görüşmeleri için Kurucu Geliştirici Ekibimize hemen aşağıdaki <a href="#iletisim" class="faq-link">Ekip &amp; İletişim</a> bölümünden tek tıkla ulaşabilirsiniz.</div></div></div>
           </div>
         </div>
       </div>
@@ -930,32 +969,32 @@ button { font-family: inherit; }
     <section id="iletisim" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">Ekibimiz &amp; İletişim</span>
-          <h2 class="section-title">Doğru Departmana Doğrudan Ulaşın</h2>
-          <p class="section-subtitle">
+          <span class="section-kicker" data-i18n="team_kicker">Ekibimiz &amp; İletişim</span>
+          <h2 class="section-title" data-i18n="team_title">Doğru Departmana Doğrudan Ulaşın</h2>
+          <p class="section-subtitle" data-i18n="team_subtitle">
             Satın alma ve ön sipariş için satış departmanımızla, proje hakkında detaylı teknik bilgi veya yatırım görüşmeleri için kurucu yazılım ve gömülü sistem ekibimizle doğrudan görüşün.
           </p>
         </div>
 
-        <div class="filter-bar reveal" role="group" aria-label="Departman Filtresi">
-          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">Tüm Ekip (3)</button>
-          <button type="button" class="filter-pill" data-filter="sales" aria-pressed="false">Satın Alma Departmanı</button>
-          <button type="button" class="filter-pill" data-filter="dev" aria-pressed="false">Proje Detaylı Bilgi &amp; Yatırım</button>
+        <div class="filter-bar reveal" role="group" aria-label="Departman Filtresi" data-i18n-aria="filter_aria">
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true" data-i18n="filter_all">Tüm Ekip (3)</button>
+          <button type="button" class="filter-pill" data-filter="sales" aria-pressed="false" data-i18n="filter_sales">Satın Alma Departmanı</button>
+          <button type="button" class="filter-pill" data-filter="dev" aria-pressed="false" data-i18n="filter_dev">Proje Detaylı Bilgi &amp; Yatırım</button>
         </div>
 
         <div class="contact-team-grid">
           <!-- Satın Alma Departmanı: Yusuf Ecer -->
           <article class="glass-card member-card dept-sales reveal" data-dept="sales">
             <div>
-              <span class="dept-pill">Satın Alma Departmanı</span>
+              <span class="dept-pill" data-i18n="dept_sales">Satın Alma Departmanı</span>
               <div class="member-head">
                 <div class="member-avatar" aria-hidden="true">YE</div>
                 <div>
                   <h3 class="member-name">Yusuf Ecer</h3>
-                  <div class="member-role">Satış ve Pazarlamacı</div>
+                  <div class="member-role" data-i18n="role_sales">Satış ve Pazarlamacı</div>
                 </div>
               </div>
-              <p class="member-purpose">
+              <p class="member-purpose" data-i18n="purpose_yusuf">
                 Bireysel ön sipariş, kurumsal ve belediye tedarik süreçleri, bayilik ve pazarlama ortaklıkları için doğrudan ulaşabilirsiniz.
               </p>
             </div>
@@ -965,9 +1004,9 @@ button { font-family: inherit; }
                 <span>0534 961 18 21</span>
               </a>
               <div class="action-row">
-                <a href="tel:+905349611821" class="btn-sm btn-amber">Hemen Ara</a>
-                <a href="https://wa.me/905349611821?text=Merhaba%20Yusuf%20Bey%2C%20Sesli%20Yolda%C5%9F%20sat%C4%B1n%20alma%20ve%20%C3%B6n%20sipari%C5%9F%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-sm">WhatsApp</a>
-                <button type="button" class="btn-sm" data-copy="0534 961 18 21">Kopyala</button>
+                <a href="tel:+905349611821" class="btn-sm btn-amber" data-i18n="btn_call">Hemen Ara</a>
+                <a href="https://wa.me/905349611821?text=Merhaba%20Yusuf%20Bey%2C%20Sesli%20Yolda%C5%9F%20sat%C4%B1n%20alma%20ve%20%C3%B6n%20sipari%C5%9F%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." data-wa-member="yusuf" target="_blank" rel="noopener noreferrer" class="btn-sm">WhatsApp</a>
+                <button type="button" class="btn-sm" data-copy="0534 961 18 21" data-i18n="btn_copy">Kopyala</button>
               </div>
             </div>
           </article>
@@ -975,15 +1014,15 @@ button { font-family: inherit; }
           <!-- Proje Detaylı Bilgi & Yatırım: Arjin Çiftçi -->
           <article class="glass-card member-card reveal reveal-delay-1" data-dept="dev">
             <div>
-              <span class="dept-pill">Proje Detaylı Bilgi &amp; Yatırım</span>
+              <span class="dept-pill" data-i18n="dept_dev">Proje Detaylı Bilgi &amp; Yatırım</span>
               <div class="member-head">
                 <div class="member-avatar" aria-hidden="true">AÇ</div>
                 <div>
                   <h3 class="member-name">Arjin Çiftçi</h3>
-                  <div class="member-role">Yazılım ve Gömülü Sistem Geliştiricisi</div>
+                  <div class="member-role" data-i18n="role_dev">Yazılım ve Gömülü Sistem Geliştiricisi</div>
                 </div>
               </div>
-              <p class="member-purpose">
+              <p class="member-purpose" data-i18n="purpose_arjin">
                 Proje hakkında detaylı teknik bilgi almak, Ar-Ge iş birliği kurmak veya yatırım görüşmesi planlamak için doğrudan ulaşabilirsiniz.
               </p>
             </div>
@@ -993,9 +1032,9 @@ button { font-family: inherit; }
                 <span>0507 082 76 01</span>
               </a>
               <div class="action-row">
-                <a href="tel:+905070827601" class="btn-sm btn-amber">Hemen Ara</a>
-                <a href="https://wa.me/905070827601?text=Merhaba%20Arjin%20Bey%2C%20Sesli%20Yolda%C5%9F%20projesi%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20ve%20yat%C4%B1r%C4%B1m%20g%C3%B6r%C3%BC%C5%9Fmesi%20i%C3%A7in%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener noreferrer" class="btn-sm">WhatsApp</a>
-                <button type="button" class="btn-sm" data-copy="0507 082 76 01">Kopyala</button>
+                <a href="tel:+905070827601" class="btn-sm btn-amber" data-i18n="btn_call">Hemen Ara</a>
+                <a href="https://wa.me/905070827601?text=Merhaba%20Arjin%20Bey%2C%20Sesli%20Yolda%C5%9F%20projesi%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20ve%20yat%C4%B1r%C4%B1m%20g%C3%B6r%C3%BC%C5%9Fmesi%20i%C3%A7in%20ula%C5%9F%C4%B1yorum." data-wa-member="arjin" target="_blank" rel="noopener noreferrer" class="btn-sm">WhatsApp</a>
+                <button type="button" class="btn-sm" data-copy="0507 082 76 01" data-i18n="btn_copy">Kopyala</button>
               </div>
             </div>
           </article>
@@ -1003,15 +1042,15 @@ button { font-family: inherit; }
           <!-- Proje Detaylı Bilgi & Yatırım: Mehmet Sait Koçyiğit -->
           <article class="glass-card member-card reveal reveal-delay-2" data-dept="dev">
             <div>
-              <span class="dept-pill">Proje Detaylı Bilgi &amp; Yatırım</span>
+              <span class="dept-pill" data-i18n="dept_dev">Proje Detaylı Bilgi &amp; Yatırım</span>
               <div class="member-head">
                 <div class="member-avatar" aria-hidden="true">MK</div>
                 <div>
                   <h3 class="member-name">Mehmet Sait Koçyiğit</h3>
-                  <div class="member-role">Yazılım ve Gömülü Sistem Geliştiricisi</div>
+                  <div class="member-role" data-i18n="role_dev">Yazılım ve Gömülü Sistem Geliştiricisi</div>
                 </div>
               </div>
-              <p class="member-purpose">
+              <p class="member-purpose" data-i18n="purpose_mehmet">
                 Donanım ve gömülü sistem mimarisi hakkında detaylı bilgi almak, pilot süreçleri veya yatırım görüşmeleri için doğrudan ulaşabilirsiniz.
               </p>
             </div>
@@ -1021,9 +1060,9 @@ button { font-family: inherit; }
                 <span>0507 704 53 88</span>
               </a>
               <div class="action-row">
-                <a href="tel:+905077045388" class="btn-sm btn-amber">Hemen Ara</a>
-                <a href="https://wa.me/905077045388?text=Merhaba%20Mehmet%20Sait%20Bey%2C%20Sesli%20Yolda%C5%9F%20projesi%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20ve%20yat%C4%B1r%C4%B1m%20g%C3%B6r%C3%BC%C5%9Fmesi%20i%C3%A7in%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener noreferrer" class="btn-sm">WhatsApp</a>
-                <button type="button" class="btn-sm" data-copy="0507 704 53 88">Kopyala</button>
+                <a href="tel:+905077045388" class="btn-sm btn-amber" data-i18n="btn_call">Hemen Ara</a>
+                <a href="https://wa.me/905077045388?text=Merhaba%20Mehmet%20Sait%20Bey%2C%20Sesli%20Yolda%C5%9F%20projesi%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20ve%20yat%C4%B1r%C4%B1m%20g%C3%B6r%C3%BC%C5%9Fmesi%20i%C3%A7in%20ula%C5%9F%C4%B1yorum." data-wa-member="mehmet" target="_blank" rel="noopener noreferrer" class="btn-sm">WhatsApp</a>
+                <button type="button" class="btn-sm" data-copy="0507 704 53 88" data-i18n="btn_copy">Kopyala</button>
               </div>
             </div>
           </article>
@@ -1032,12 +1071,12 @@ button { font-family: inherit; }
         <!-- Tek Kurumsal E-Posta Cam Şeridi -->
         <div class="glass-card email-glass-bar reveal">
           <div class="email-meta">
-            <span>Resmî Kurumsal E-Posta</span>
+            <span data-i18n="email_label">Resmî Kurumsal E-Posta</span>
             <a href="mailto:yoldas.akilligozluk@gmail.com">yoldas.akilligozluk@gmail.com</a>
           </div>
           <div class="action-row">
-            <a href="mailto:yoldas.akilligozluk@gmail.com" class="btn-sm btn-amber">E-Posta Gönder</a>
-            <button type="button" class="btn-sm" data-copy="yoldas.akilligozluk@gmail.com">Kopyala</button>
+            <a href="mailto:yoldas.akilligozluk@gmail.com" class="btn-sm btn-amber" data-i18n="btn_email">E-Posta Gönder</a>
+            <button type="button" class="btn-sm" data-copy="yoldas.akilligozluk@gmail.com" data-i18n="btn_copy">Kopyala</button>
           </div>
         </div>
       </div>
@@ -1050,55 +1089,55 @@ button { font-family: inherit; }
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="assets/img/logo-icon.png" alt="Sesli Yoldaş Amblemi">
+            <img src="assets/img/logo-icon.png" alt="Sesli Yoldaş Amblemi" data-i18n-alt="logo_alt">
             <span style="font-size: 1.12rem; font-weight: 800; color: #ffffff;">SESLİ <span style="color:var(--amber);">YOLDAŞ</span></span>
           </div>
-          <p class="footer-desc">
+          <p class="footer-desc" data-i18n="footer_desc">
             Görünmeyeni Görünür, Duyulmayanı Anlaşılır Kılıyoruz. Görme engelli ve az gören bireyler için geliştirilen yerli Türkçe konuşan akıllı gözlük teknolojisi.
           </p>
         </div>
         <div class="footer-col">
-          <h4>Hızlı Gezinti</h4>
+          <h4 data-i18n="footer_nav_h">Hızlı Gezinti</h4>
           <ul class="footer-links">
-            <li><a href="#vitrin-3d">360° 3D Vitrin</a></li>
-            <li><a href="#ozellikler">Özellikler</a></li>
-            <li><a href="#hakkinda">Hakkımızda</a></li>
-            <li><a href="#sss">Sıkça Sorulan Sorular</a></li>
-            <li><a href="#iletisim">Ekip &amp; Departman İletişimi</a></li>
+            <li><a href="#vitrin-3d" data-i18n="footer_link_3d">360° 3D Vitrin</a></li>
+            <li><a href="#ozellikler" data-i18n="nav_features">Özellikler</a></li>
+            <li><a href="#hakkinda" data-i18n="nav_about">Hakkımızda</a></li>
+            <li><a href="#sss" data-i18n="footer_link_faq">Sıkça Sorulan Sorular</a></li>
+            <li><a href="#iletisim" data-i18n="footer_link_contact">Ekip &amp; Departman İletişimi</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Yasal &amp; Erişilebilirlik</h4>
+          <h4 data-i18n="footer_legal_h">Yasal &amp; Erişilebilirlik</h4>
           <ul class="footer-links">
-            <li><button type="button" class="legal-link-btn" data-legal="gizlilik">Gizlilik Politikası</button></li>
-            <li><button type="button" class="legal-link-btn" data-legal="kvkk">KVKK Aydınlatma Metni</button></li>
-            <li><button type="button" class="legal-link-btn" data-legal="erisilebilirlik">Erişilebilirlik Beyanı</button></li>
-            <li><button type="button" class="legal-link-btn" data-legal="kullanim">Kullanım Koşulları</button></li>
+            <li><button type="button" class="legal-link-btn" data-legal="gizlilik" data-i18n="legal_privacy">Gizlilik Politikası</button></li>
+            <li><button type="button" class="legal-link-btn" data-legal="kvkk" data-i18n="legal_kvkk">KVKK Aydınlatma Metni</button></li>
+            <li><button type="button" class="legal-link-btn" data-legal="erisilebilirlik" data-i18n="legal_a11y">Erişilebilirlik Beyanı</button></li>
+            <li><button type="button" class="legal-link-btn" data-legal="kullanim" data-i18n="legal_terms">Kullanım Koşulları</button></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Sesli Yoldaş. Tüm hakları saklıdır.</span>
-        <span>WCAG 2.1 AA Erişilebilir Web Standartlarına Uygundur</span>
+        <span data-i18n="footer_copy">© 2026 Sesli Yoldaş. Tüm hakları saklıdır.</span>
+        <span data-i18n="footer_wcag">WCAG 2.1 AA Erişilebilir Web Standartlarına Uygundur</span>
       </div>
     </div>
   </footer>
 
   <!-- Yüzen Doğal Stüdyo Ses Oynatıcısı -->
-  <div id="audioDock" class="audio-dock" role="region" aria-label="Sesli Tanıtım Oynatıcısı">
+  <div id="audioDock" class="audio-dock" role="region" aria-label="Sesli Tanıtım Oynatıcısı" data-i18n-aria="dock_aria">
     <button id="dockPlayBtn" class="dock-play-btn" type="button" aria-label="Oynat">
       <svg class="icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
     </button>
     <div class="dock-body">
       <div class="dock-title">
-        <span>Sesli Yoldaş &bull; Gemini Ses</span>
+        <span id="dockTitleText" data-i18n="dock_title">Sesli Yoldaş • Gemini Ses</span>
         <span id="dockTime" class="dock-time">0:00 / 0:00</span>
       </div>
-      <div id="dockProgress" class="dock-progress" title="İlerletmek için tıklayın">
+      <div id="dockProgress" class="dock-progress" title="İlerletmek için tıklayın" data-i18n-title="dock_progress_title">
         <div id="dockProgressFill" class="dock-progress-fill"></div>
       </div>
     </div>
-    <button id="dockCloseBtn" class="dock-close" type="button" aria-label="Oynatıcıyı kapat">
+    <button id="dockCloseBtn" class="dock-close" type="button" aria-label="Oynatıcıyı kapat" data-i18n-aria="dock_close_aria">
       <svg class="icon" style="width:17px;height:17px;" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
     </button>
   </div>
@@ -1107,8 +1146,8 @@ button { font-family: inherit; }
   <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="legalModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="legalModalTitle">Bilgilendirme</h3>
-        <button id="legalModalClose" class="modal-close-btn" type="button">Kapat</button>
+        <h3 id="legalModalTitle" data-i18n="modal_default_title">Bilgilendirme</h3>
+        <button id="legalModalClose" class="modal-close-btn" type="button" data-i18n="modal_close">Kapat</button>
       </div>
       <div id="legalModalBody" class="modal-body"></div>
     </div>
@@ -1117,9 +1156,883 @@ button { font-family: inherit; }
   <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
   <script>
 /**
- * SESLİ YOLDAŞ — Glassmorphism & Stüdyo Doğal Sesli Platform
- * Doğal nöral ses oynatıcı, 360° 3D vitrin, scroll animasyonları, departman filtresi ve WCAG araçları.
+ * SESLİ YOLDAŞ — Glassmorphism & Stüdyo Doğal Sesli Platform (TR / EN / DE / FR / JA)
+ * Doğal nöral ses oynatıcı (Google Gemini 3.8 TTS), 360° 3D vitrin,
+ * scroll animasyonları, departman filtresi ve WCAG araçları.
  */
+
+const SUPPORTED_LANGS = ['tr', 'en', 'de', 'fr', 'ja'];
+
+const AUDIO_SOURCES = {
+  tr: 'assets/audio/yoldas-tanitim-gemini.mp3',
+  en: 'assets/audio/yoldas-intro-gemini-en.mp3',
+  de: 'assets/audio/yoldas-intro-gemini-de.mp3',
+  fr: 'assets/audio/yoldas-intro-gemini-fr.mp3',
+  ja: 'assets/audio/yoldas-intro-gemini-ja.mp3',
+};
+
+const WA_LINKS = {
+  yusuf: {
+    tr: 'https://wa.me/905349611821?text=Merhaba%20Yusuf%20Bey%2C%20Sesli%20Yolda%C5%9F%20sat%C4%B1n%20alma%20ve%20%C3%B6n%20sipari%C5%9F%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.',
+    en: 'https://wa.me/905349611821?text=Hello%20Yusuf%2C%20I%20would%20like%20information%20about%20Sesli%20Yolda%C5%9F%20purchasing%20and%20pre-orders.',
+    de: 'https://wa.me/905349611821?text=Hallo%20Yusuf%2C%20ich%20m%C3%B6chte%20Informationen%20zu%20Kauf%20und%20Vorbestellung%20von%20Sesli%20Yolda%C5%9F%20erhalten.',
+    fr: 'https://wa.me/905349611821?text=Bonjour%20Yusuf%2C%20je%20souhaite%20des%20informations%20sur%20l%27achat%20et%20les%20pr%C3%A9commandes%20de%20Sesli%20Yolda%C5%9F.',
+    ja: 'https://wa.me/905349611821?text=Yusuf%E6%A7%98%E3%80%81Sesli%20Yolda%C5%9F%E3%81%AE%E8%B3%BC%E5%85%A5%E3%83%BB%E4%BA%88%E7%B4%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%A9%B3%E3%81%97%E3%81%8F%E7%9F%A5%E3%82%8A%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82',
+  },
+  arjin: {
+    tr: 'https://wa.me/905070827601?text=Merhaba%20Arjin%20Bey%2C%20Sesli%20Yolda%C5%9F%20projesi%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20ve%20yat%C4%B1r%C4%B1m%20g%C3%B6r%C3%BC%C5%9Fmesi%20i%C3%A7in%20ula%C5%9F%C4%B1yorum.',
+    en: 'https://wa.me/905070827601?text=Hello%20Arjin%2C%20I%20am%20reaching%20out%20for%20technical%20details%20and%20investment%20inquiries%20regarding%20Sesli%20Yolda%C5%9F.',
+    de: 'https://wa.me/905070827601?text=Hallo%20Arjin%2C%20ich%20kontaktiere%20Sie%20f%C3%BCr%20technische%20Details%20und%20Investitionsgespr%C3%A4che%20zu%20Sesli%20Yolda%C5%9F.',
+    fr: 'https://wa.me/905070827601?text=Bonjour%20Arjin%2C%20je%20vous%20contacte%20pour%20des%20d%C3%A9tails%20techniques%20et%20un%20%C3%A9change%20investissement%20sur%20Sesli%20Yolda%C5%9F.',
+    ja: 'https://wa.me/905070827601?text=Arjin%E6%A7%98%E3%80%81Sesli%20Yolda%C5%9F%E3%81%AE%E6%8A%80%E8%A1%93%E8%A9%B3%E7%B4%B0%E3%81%8A%E3%82%88%E3%81%B3%E6%8A%95%E8%B3%87%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%81%A7%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82',
+  },
+  mehmet: {
+    tr: 'https://wa.me/905077045388?text=Merhaba%20Mehmet%20Sait%20Bey%2C%20Sesli%20Yolda%C5%9F%20projesi%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20ve%20yat%C4%B1r%C4%B1m%20g%C3%B6r%C3%BC%C5%9Fmesi%20i%C3%A7in%20ula%C5%9F%C4%B1yorum.',
+    en: 'https://wa.me/905077045388?text=Hello%20Mehmet%20Sait%2C%20I%20am%20reaching%20out%20for%20hardware%20details%2C%20pilot%20programs%2C%20and%20investment%20inquiries%20regarding%20Sesli%20Yolda%C5%9F.',
+    de: 'https://wa.me/905077045388?text=Hallo%20Mehmet%20Sait%2C%20ich%20kontaktiere%20Sie%20f%C3%BCr%20Hardware-Details%2C%20Pilotprojekte%20und%20Investitionsgespr%C3%A4che%20zu%20Sesli%20Yolda%C5%9F.',
+    fr: 'https://wa.me/905077045388?text=Bonjour%20Mehmet%20Sait%2C%20je%20vous%20contacte%20pour%20l%27architecture%20mat%C3%A9rielle%2C%20les%20pilotes%20et%20les%20investissements%20Sesli%20Yolda%C5%9F.',
+    ja: 'https://wa.me/905077045388?text=Mehmet%20Sait%E6%A7%98%E3%80%81Sesli%20Yolda%C5%9F%E3%81%AE%E3%83%8F%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E5%AE%9F%E8%A8%BC%E5%AE%9F%E9%A8%93%E3%83%BB%E6%8A%95%E8%B3%87%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%94%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82',
+  },
+};
+
+const I18N = {
+  tr: {
+    page_title: 'Sesli Yoldaş | Türkçe Konuşan Akıllı Gözlük',
+    meta_desc: 'Sesli Yoldaş — Görme engelli ve az gören bireyler için geliştirilen, 4G LTE + GPS + IP65 yağmur korumalı Türkçe konuşan akıllı gözlük. 360° interaktif 3D vitrin ve Google Gemini doğal sesli tanıtım.',
+    og_title: 'Sesli Yoldaş | Türkçe Konuşan Akıllı Gözlük',
+    og_desc: 'Görünmeyeni Görünür, Duyulmayanı Anlaşılır Kılıyoruz. Telefonsuz 4G LTE + GPS, 180° engel algılama, Türkçe çevre ve yazı okuma, hibrit ses ve 360° interaktif 3D ürün incelemesi.',
+    og_locale: 'tr_TR',
+    skip_link: 'Ana İçeriğe Atla',
+    a11y_ribbon_aria: 'Erişilebilirlik ve Doğal Sesli Anlatım Araçları',
+    ribbon_status: 'Yerli Yardımcı Teknoloji • WCAG 2.1 AA Erişilebilir',
+    listen_top_aria: 'Site tanıtımını doğal Türkçe insan sesiyle dinle',
+    listen_top: 'Sesli Dinle',
+    listen_top_pause: 'Duraklat',
+    listen_hero: 'Sesli Tanıtımı Dinle',
+    listen_hero_pause: 'Anlatımı Duraklat',
+    play_aria: 'Oynat',
+    pause_aria: 'Duraklat',
+    toast_audio_play: 'Doğal Türkçe Gemini sesli tanıtım oynatılıyor',
+    toast_audio_pause: 'Sesli tanıtım duraklatıldı',
+    toast_audio_err: 'Ses dosyası başlatılamadı, lütfen tekrar deneyin.',
+    toast_audio_done: 'Sesli tanıtım tamamlandı.',
+    toast_contrast_on: 'Yüksek kontrast (WCAG AAA) açıldı',
+    toast_contrast_off: 'Cam tasarım görünümüne dönüldü',
+    toast_font_on: 'Büyük yazı boyutu (A+) açıldı',
+    toast_font_off: 'Standart yazı boyutu',
+    toast_copied: 'Kopyalandı: ',
+    toast_contact: 'İletişim: ',
+    toast_lang_switched: 'Türkçe arayüz ve Gemini sesli anlatım aktif',
+    contrast_aria: 'Yüksek kontrast modunu aç veya kapat',
+    contrast_btn: 'Yüksek Kontrast',
+    font_aria: 'Yazı boyutunu büyüt veya küçült',
+    font_btn: 'Büyük Yazı (A+)',
+    nav_aria: 'Ana Menü',
+    brand_aria: 'Sesli Yoldaş Ana Sayfa',
+    logo_alt: 'Sesli Yoldaş Amblemi',
+    brand_sub: 'Türkçe Konuşan Akıllı Gözlük',
+    nav_3d: '3D Vitrin',
+    nav_features: 'Özellikler',
+    nav_about: 'Hakkımızda',
+    nav_faq: 'S.S.S.',
+    nav_contact: 'Ekip & İletişim',
+    nav_cta: 'İletişime Geç',
+    mobile_menu_aria: 'Menüyü Aç veya Kapat',
+    hero_pill: 'Telefonsuz 4G LTE • GPS • IP65 • 180° Sensör',
+    hero_title: 'Görünmeyeni Görünür,<br><span class="gradient-text">Duyulmayanı Anlaşılır</span> Kılıyoruz.',
+    hero_desc: 'Görme engelli ve az gören bireylerin dış dünyayla bağını güçlendiren <strong>Sesli Yoldaş</strong>; 180° internetsiz engel algılama, 12 MP kamera destekli Türkçe çevre ve yazı okuma, hibrit ses aktarımı ve aile güvenlik ağını tek bir hafif akıllı gözlükte birleştirir.',
+    hero_btn_3d: '360° 3D Olarak İncele',
+    hero_badge_1: 'Eller Serbest Kullanım',
+    hero_badge_2: 'Doğal Türkçe Yapay Zekâ',
+    hero_badge_3: 'Manyetik Şarj & IP65',
+    hero_3d_stage_aria: 'Sesli Yoldaş Titanyum akıllı gözlük 360 derece dönen 3D vitrin',
+    hero_3d_tag: '3D Canlı Vitrin • Titanyum + TR90',
+    hero_viewer_alt: 'Sesli Yoldaş Titanyum + TR90 akıllı gözlük kendi etrafında dönen 3D vitrin',
+    hero_3d_more: 'Detaylı 3D İncele →',
+    mini_1_t: '180° Sensör',
+    mini_1_s: 'Çift Lazer + IP67 US',
+    mini_2_t: '12 MP + AI',
+    mini_2_s: 'Anlık Sahne & OCR',
+    mini_3_t: '4G + GPS',
+    mini_3_s: 'Acil Aile Konumu',
+    metrics_aria: 'Temel Teknik Göstergeler',
+    metric_1: 'İnternetsiz Yerel Engel Refleksi',
+    metric_2: 'Grade-5 Titanyum + TR90 Hedefi',
+    metric_3: 'Ön Lazer + Simetrik Ultrasonik Tarama',
+    metric_4: 'Yağmur Koruması & 4-Pin Manyetik Şarj',
+    showcase_aria: '360 Derece İnteraktif 3D Ürün Vitrini',
+    showcase_kicker: '360° İnteraktif Donanım İnceleme',
+    showcase_title: 'Yoldaş’ı Üç Boyutlu Olarak Keşfedin',
+    showcase_subtitle: 'Seri üretim Titanyum + TR90 tasarımımızı, çalışan demo prototipimizi, dokunsal manyetik şarj istasyonumuzu ve insan yüzündeki gerçek duruşunu döndürerek inceleyin.',
+    stage_hint: 'Sürükle: 360° Döndür • Kaydır: Yakınlaştır',
+    ar_btn: 'Masanda Gör (AR)',
+    cam_bar_aria: '3D Kamera Açı Seçenekleri',
+    cam_34: 'Ön 3/4',
+    cam_front: 'Tam Ön',
+    cam_logo: 'YOLDAŞ Logo',
+    cam_top: 'Üstten Ergonomi',
+    cam_bottom: 'Alttan Pogo-Pin',
+    rotate_pause: 'Dönüşü Durdur',
+    rotate_auto: 'Otomatik Döndür',
+    panel_3d_aria: '3D Model Seçimi ve Teknik Özellikler',
+    selector_label: '3D Model Seçin',
+    model_tabs_aria: '3D Ürün Modelleri',
+    tab_ti_title: 'Titanyum + TR90 Hibrit',
+    tab_ti_sub: 'Seri üretim hedefi • Grade-5 Titanyum + eSIM',
+    tab_demo_title: 'Demo Siyah (MJF PA12)',
+    tab_demo_sub: 'Çalışan Demo Prototipi • Nano-SIM + IP65',
+    tab_demo_pill: 'Demo',
+    tab_dock_title: 'Manyetik Şarj İstasyonu',
+    tab_dock_sub: '4-Pin Altın Pogo-Pin • Dokunsal Masaüstü Dock',
+    tab_dock_pill: 'Dock',
+    tab_head_title: 'İnsan Yüzünde Görünüm',
+    tab_head_sub: 'Gerçek 3D Antropometrik Yüz • Ergonomi & Duruş',
+    tab_head_pill: 'Yüzde',
+    feat_kicker: 'Akıllı Donanım & Yapay Zekâ',
+    feat_title: 'Bağımsız Yaşam İçin Tasarlandı',
+    feat_subtitle: 'Bütün işlemci, sensör, kamera ve hücresel bağlantı birimlerini zarif gözlük saplarına sığdıran eksiksiz yardımcı teknoloji ekosistemi.',
+    feat_1_title: '180° İnternetsiz Engel Koruması',
+    feat_1_desc: 'Çift ön lazer ToF ve simetrik sol/sağ IP67 kapalı ultrasonik sensör katmanı, internet bağlantısına ihtiyaç duymadan baş ve göğüs hizasındaki engelleri 30 milisaniye içinde yerel titreşimle bildirir.',
+    feat_1_tag: 'Çevrimdışı Güvenlik Katmanı',
+    feat_2_title: 'Telefonsuz 4G LTE, Wi-Fi 6 & GPS Rehberlik',
+    feat_2_desc: 'Gözlük sapına entegre SIM kart, Wi-Fi ve GPS modülü sayesinde telefonunuz yanınızda olmasa bile “En yakın eczaneye götür” komutuyla adım adım Türkçe sesli navigasyon sunar.',
+    feat_2_tag: 'Tam Bağımsız Bağlantı',
+    feat_3_title: '12 MP Kamera & Türkçe OCR',
+    feat_3_desc: 'Otobüs duraklarını, sokak tabelalarını, ilaç kutularını, fiyat etiketlerini ve belgeleri göz hizasından okuyup akıcı Türkçe seslendirir.',
+    feat_4_title: 'Hibrit Ses + Kemik İletimi',
+    feat_4_desc: 'Sol kulaklıktan gürültülü sokakta bile kristal netliğinde sesli rehberlik, sağ kemik iletimli üniteden dış sesleri kapatmadan anlık uyarı.',
+    feat_5_title: 'IP65 & “Kayboldum” Aile Ağı',
+    feat_5_desc: 'Açık deliksiz manyetik pogo-pin ile yağmurda güvenle kullanılır; acil durumda tek komutla aile yakınlarına canlı GPS konumu ve fotoğraf iletir.',
+    about_img_alt: 'Sesli Yoldaş Kurumsal Marka Görseli',
+    about_kicker: 'Misyonumuz',
+    about_title: 'Eller Serbest, Anlaşılır ve Güvenli Bir Günlük Yaşam',
+    about_p1: '<strong>Sesli Yoldaş</strong>, görme engelli ve az gören bireylerin dış dünyayla kurduğu bağı güçlendirmek amacıyla geliştirilen yerli bir yardımcı teknoloji projesidir. Çevreyi doğrudan kullanıcının bakış açısından algılayarak günlük yaşamda ihtiyaç duyulan bilgiyi anlık, doğru ve yalın Türkçe ile aktarır.',
+    about_p2: 'Bel çantası veya elde telefon tutma zorunluluğunu tamamen ortadan kaldıran hafif ergonomisi ve kemik iletimli hibrit ses mimarisi sayesinde kullanıcılar trafik seslerini doğal biçimde duymaya devam eder, baston kullanımı ve denge korunur.',
+    about_c1: 'Tamamen Türkçe Sesli Arayüz',
+    about_c2: 'Telefonsuz 4G + Wi-Fi + GPS',
+    about_c3: '7 Katmanlı IP65 Su Koruması',
+    about_c4: 'WCAG 2.1 AA Erişilebilirlik',
+    faq_kicker: 'Destek & Bilgi',
+    faq_title: 'Sıkça Sorulan Sorular',
+    faq_subtitle: 'Kullanım, donanım dayanıklılığı, satın alma ve yatırım süreçleri hakkında en çok merak edilenler.',
+    faq_1_q: '1. Gözlüğü kullanırken elime ayrıca telefon almam gerekir mi?',
+    faq_1_a: 'Hayır. İşlemci, 4G SIM / Wi-Fi 6, dahili GPS, 12 MP kamera, sensörler ve mikrofonlar gözlük saplarına entegredir. Telefonunuz yanınızda olmasa bile tüm özellikleri sesli komutlarla yönetebilirsiniz.',
+    faq_2_q: '2. Hibrit ses sistemi çevredeki trafik ve insan seslerini kapatır mı?',
+    faq_2_a: 'Hayır. Sağ taraftaki kemik iletimli transdüser kulak kanalını açık bırakarak anlık titreşimli engel uyarısı verirken, sol taraftaki ergonomik kulaklık gürültülü sokaklarda dahi Türkçe rehberliği net duymanızı sağlar.',
+    faq_3_q: '3. Yakın engel algılama internet olmadan çalışır mı?',
+    faq_3_a: 'Evet. Çift ön lazer ToF ve simetrik sol/sağ IP67 ultrasonik sensörler tamamen cihaz üzerinde yerel olarak çalışır ve internet kesilse bile 30 ms içinde engel uyarısı verir.',
+    faq_4_q: '4. Yağmurlu havalarda kullanılabilir mi ve nasıl şarj edilir?',
+    faq_4_a: 'Evet. Gözlükte açık USB girişi bulunmaz; 7 katmanlı IP54/IP65 su yalıtımı ve 4-pin altın manyetik pogo-pin kullanılır. Gözlüğü dokunsal masaüstü şarj istasyonuna bırakmanız yeterlidir.',
+    faq_5_q: '5. Satın alma, detaylı proje bilgisi veya yatırım görüşmesi için nasıl ulaşabilirim?',
+    faq_5_a: 'Ön sipariş ve satın alma süreçleri için Satın Alma Departmanımıza, proje hakkında detaylı teknik bilgi ve yatırım görüşmeleri için Kurucu Geliştirici Ekibimize hemen aşağıdaki <a href="#iletisim" class="faq-link">Ekip &amp; İletişim</a> bölümünden tek tıkla ulaşabilirsiniz.',
+    team_kicker: 'Ekibimiz & İletişim',
+    team_title: 'Doğru Departmana Doğrudan Ulaşın',
+    team_subtitle: 'Satın alma ve ön sipariş için satış departmanımızla, proje hakkında detaylı teknik bilgi veya yatırım görüşmeleri için kurucu yazılım ve gömülü sistem ekibimizle doğrudan görüşün.',
+    filter_aria: 'Departman Filtresi',
+    filter_all: 'Tüm Ekip (3)',
+    filter_sales: 'Satın Alma Departmanı',
+    filter_dev: 'Proje Detaylı Bilgi & Yatırım',
+    dept_sales: 'Satın Alma Departmanı',
+    dept_dev: 'Proje Detaylı Bilgi & Yatırım',
+    role_sales: 'Satış ve Pazarlamacı',
+    role_dev: 'Yazılım ve Gömülü Sistem Geliştiricisi',
+    purpose_yusuf: 'Bireysel ön sipariş, kurumsal ve belediye tedarik süreçleri, bayilik ve pazarlama ortaklıkları için doğrudan ulaşabilirsiniz.',
+    purpose_arjin: 'Proje hakkında detaylı teknik bilgi almak, Ar-Ge iş birliği kurmak veya yatırım görüşmesi planlamak için doğrudan ulaşabilirsiniz.',
+    purpose_mehmet: 'Donanım ve gömülü sistem mimarisi hakkında detaylı bilgi almak, pilot süreçleri veya yatırım görüşmeleri için doğrudan ulaşabilirsiniz.',
+    btn_call: 'Hemen Ara',
+    btn_copy: 'Kopyala',
+    email_label: 'Resmî Kurumsal E-Posta',
+    btn_email: 'E-Posta Gönder',
+    footer_desc: 'Görünmeyeni Görünür, Duyulmayanı Anlaşılır Kılıyoruz. Görme engelli ve az gören bireyler için geliştirilen yerli Türkçe konuşan akıllı gözlük teknolojisi.',
+    footer_nav_h: 'Hızlı Gezinti',
+    footer_link_3d: '360° 3D Vitrin',
+    footer_link_faq: 'Sıkça Sorulan Sorular',
+    footer_link_contact: 'Ekip & Departman İletişimi',
+    footer_legal_h: 'Yasal & Erişilebilirlik',
+    legal_privacy: 'Gizlilik Politikası',
+    legal_kvkk: 'KVKK Aydınlatma Metni',
+    legal_a11y: 'Erişilebilirlik Beyanı',
+    legal_terms: 'Kullanım Koşulları',
+    footer_copy: '© 2026 Sesli Yoldaş. Tüm hakları saklıdır.',
+    footer_wcag: 'WCAG 2.1 AA Erişilebilir Web Standartlarına Uygundur',
+    dock_aria: 'Sesli Tanıtım Oynatıcısı',
+    dock_title: 'Sesli Yoldaş • Gemini Ses',
+    dock_progress_title: 'İlerletmek için tıklayın',
+    dock_close_aria: 'Oynatıcıyı kapat',
+    modal_default_title: 'Bilgilendirme',
+    modal_close: 'Kapat',
+  },
+  en: {
+    page_title: 'Sesli Yoldaş | AI Smart Glasses for Blind & Low-Vision Users',
+    meta_desc: 'Sesli Yoldaş — All-in-one, phone-free 4G LTE + GPS + IP65 AI smart glasses designed for blind and low-vision individuals. Explore the interactive 360° 3D showcase and natural Google Gemini audio introduction.',
+    og_title: 'Sesli Yoldaş | AI Smart Glasses for Blind & Low-Vision Users',
+    og_desc: 'Making the Invisible Visible, and the Unheard Clear. Phone-free 4G LTE + GPS, 180° offline obstacle detection, real-time AI OCR, hybrid bone-conduction audio, and interactive 360° 3D inspection.',
+    og_locale: 'en_US',
+    skip_link: 'Skip to Main Content',
+    a11y_ribbon_aria: 'Accessibility and Natural Audio Tools',
+    ribbon_status: 'Assistive Technology • WCAG 2.1 AA Accessible',
+    listen_top_aria: 'Listen to the website introduction in natural Gemini English audio',
+    listen_top: 'Listen',
+    listen_top_pause: 'Pause',
+    listen_hero: 'Listen to Audio Intro',
+    listen_hero_pause: 'Pause Narration',
+    play_aria: 'Play',
+    pause_aria: 'Pause',
+    toast_audio_play: 'Playing natural English Gemini narration',
+    toast_audio_pause: 'Audio narration paused',
+    toast_audio_err: 'Unable to start audio playback. Please try again.',
+    toast_audio_done: 'Audio narration finished.',
+    toast_contrast_on: 'High contrast mode (WCAG AAA) enabled',
+    toast_contrast_off: 'Returned to glassmorphism view',
+    toast_font_on: 'Large text size (A+) enabled',
+    toast_font_off: 'Standard text size',
+    toast_copied: 'Copied: ',
+    toast_contact: 'Contact: ',
+    toast_lang_switched: 'English interface & Gemini audio active',
+    contrast_aria: 'Toggle high contrast mode',
+    contrast_btn: 'High Contrast',
+    font_aria: 'Toggle large text size',
+    font_btn: 'Large Text (A+)',
+    nav_aria: 'Main Navigation',
+    brand_aria: 'Sesli Yoldaş Home',
+    logo_alt: 'Sesli Yoldaş Emblem',
+    brand_sub: 'AI Voice Smart Glasses',
+    nav_3d: '3D Showcase',
+    nav_features: 'Features',
+    nav_about: 'About Us',
+    nav_faq: 'FAQ',
+    nav_contact: 'Team & Contact',
+    nav_cta: 'Contact Us',
+    mobile_menu_aria: 'Open or Close Menu',
+    hero_pill: 'Phone-Free 4G LTE • GPS • IP65 • 180° Sensor',
+    hero_title: 'Making the Invisible Visible,<br><span class="gradient-text">and the Unheard Clear</span>.',
+    hero_desc: 'Empowering blind and low-vision individuals to connect with the world around them, <strong>Sesli Yoldaş</strong> combines 180° offline obstacle detection, 12 MP AI scene & text reading, hybrid audio transmission, and a family safety network inside one lightweight pair of smart glasses.',
+    hero_btn_3d: 'Explore in 360° 3D',
+    hero_badge_1: 'Hands-Free Operation',
+    hero_badge_2: 'Natural Expressive AI',
+    hero_badge_3: 'Magnetic Charging & IP65',
+    hero_3d_stage_aria: 'Sesli Yoldaş Titanium smart glasses auto-rotating 360-degree 3D showcase',
+    hero_3d_tag: 'Live 3D Showcase • Titanium + TR90',
+    hero_viewer_alt: 'Sesli Yoldaş Titanium + TR90 smart glasses auto-rotating 3D showcase',
+    hero_3d_more: 'Detailed 3D View →',
+    mini_1_t: '180° Sensor',
+    mini_1_s: 'Dual Laser + IP67 US',
+    mini_2_t: '12 MP + AI',
+    mini_2_s: 'Live Scene & OCR',
+    mini_3_t: '4G + GPS',
+    mini_3_s: 'Family Emergency SOS',
+    metrics_aria: 'Key Technical Metrics',
+    metric_1: 'Offline Local Obstacle Reflex',
+    metric_2: 'Grade-5 Titanium + TR90 Target',
+    metric_3: 'Front Laser + Symmetric Ultrasonic Scan',
+    metric_4: 'Rain Protection & 4-Pin Magnetic Charge',
+    showcase_aria: '360-Degree Interactive 3D Product Showcase',
+    showcase_kicker: '360° Interactive Hardware Inspection',
+    showcase_title: 'Discover Yoldaş in Three Dimensions',
+    showcase_subtitle: 'Rotate and inspect our production Grade-5 Titanium + TR90 flagship, working demo prototype, tactile magnetic charging dock, and true-to-life anthropometric fit.',
+    stage_hint: 'Drag: Rotate 360° • Scroll: Zoom',
+    ar_btn: 'View in Your Space (AR)',
+    cam_bar_aria: '3D Camera Angle Presets',
+    cam_34: 'Front 3/4',
+    cam_front: 'Front View',
+    cam_logo: 'YOLDAŞ Logo',
+    cam_top: 'Top Ergonomics',
+    cam_bottom: 'Bottom Pogo-Pin',
+    rotate_pause: 'Pause Rotation',
+    rotate_auto: 'Auto Rotate',
+    panel_3d_aria: '3D Model Selection and Technical Specifications',
+    selector_label: 'Choose a 3D Model',
+    model_tabs_aria: '3D Product Models',
+    tab_ti_title: 'Titanium + TR90 Hybrid',
+    tab_ti_sub: 'Production flagship • Grade-5 Titanium + eSIM',
+    tab_demo_title: 'Demo Black (MJF PA12)',
+    tab_demo_sub: 'Working Demo Prototype • Nano-SIM + IP65',
+    tab_demo_pill: 'Demo',
+    tab_dock_title: 'Magnetic Charging Dock',
+    tab_dock_sub: '4-Pin Gold Pogo-Pin • Tactile Desktop Dock',
+    tab_dock_pill: 'Dock',
+    tab_head_title: 'On Human Face Fit',
+    tab_head_sub: 'Real 3D Anthropometric Scan • Ergonomics & Fit',
+    tab_head_pill: 'On Face',
+    feat_kicker: 'Smart Hardware & AI',
+    feat_title: 'Engineered for Independent Living',
+    feat_subtitle: 'A complete assistive technology ecosystem integrating every processor, sensor, camera, and cellular module inside sleek eyeglass temples — with zero belt packs.',
+    feat_1_title: '180° Offline Obstacle Protection',
+    feat_1_desc: 'Dual front laser ToF sensors and symmetric left/right IP67 sealed ultrasonic units alert you to head and chest-level obstacles within 30 milliseconds via local haptics — even with no internet connection.',
+    feat_1_tag: 'Offline Safety Layer',
+    feat_2_title: 'Phone-Free 4G LTE, Wi-Fi 6 & GPS Guidance',
+    feat_2_desc: 'With built-in SIM connectivity, Wi-Fi 6, and GPS right inside the temple, you get turn-by-turn voice navigation to places like the nearest pharmacy even without carrying a phone.',
+    feat_2_tag: 'Truly Standalone Connectivity',
+    feat_3_title: '12 MP Camera & Real-Time OCR',
+    feat_3_desc: 'Reads bus stops, street signs, medicine boxes, price tags, banknotes, and documents aloud directly from eye level with zero guesswork.',
+    feat_4_title: 'Hybrid Audio + Bone Conduction',
+    feat_4_desc: 'Crystal-clear voice guidance in the left ear even on noisy streets, paired with an open-ear bone-conduction transducer on the right so ambient traffic stays audible.',
+    feat_5_title: 'IP65 & “I’m Lost” Family Network',
+    feat_5_desc: 'Sealed magnetic pogo-pin charging keeps the frame safe in heavy rain; in emergencies, a single voice command sends your live GPS location and a photo to family.',
+    about_img_alt: 'Sesli Yoldaş Brand Visual',
+    about_kicker: 'Our Mission',
+    about_title: 'Hands-Free, Clear, and Safe Everyday Independence',
+    about_p1: '<strong>Sesli Yoldaş</strong> is an assistive technology project built to strengthen how blind and low-vision individuals connect with the world. Perceiving the environment directly from the wearer’s line of sight, it delivers instant, accurate, and natural voice guidance.',
+    about_p2: 'By eliminating belt packs and handheld phones, its lightweight ergonomics and hybrid bone-conduction audio let users keep hearing natural traffic cues while maintaining white-cane control and balance.',
+    about_c1: 'Natural Expressive Voice UI',
+    about_c2: 'Phone-Free 4G + Wi-Fi + GPS',
+    about_c3: '7-Layer IP65 Rain Protection',
+    about_c4: 'WCAG 2.1 AA Accessibility',
+    faq_kicker: 'Support & Info',
+    faq_title: 'Frequently Asked Questions',
+    faq_subtitle: 'Answers to the most common questions about everyday use, hardware durability, purchasing, and investment.',
+    faq_1_q: '1. Do I need to hold a separate smartphone while wearing the glasses?',
+    faq_1_a: 'No. The processor, 4G SIM / Wi-Fi 6, built-in GPS, 12 MP camera, sensors, and microphones are all integrated into the temples. You can control every feature hands-free with voice commands even without a phone nearby.',
+    faq_2_q: '2. Does the hybrid audio system block traffic and ambient voices?',
+    faq_2_a: 'No. The right-side bone-conduction transducer keeps your ear canal completely open for instant obstacle alerts, while the ergonomic left earpiece ensures clear voice guidance even on busy streets.',
+    faq_3_q: '3. Does close-range obstacle detection work without internet?',
+    faq_3_a: 'Yes. Dual front laser ToF and symmetric left/right IP67 ultrasonic sensors run entirely on-device and trigger obstacle alerts within 30 ms even when offline.',
+    faq_4_q: '4. Can it be worn in the rain, and how does it charge?',
+    faq_4_a: 'Yes. There are no exposed USB ports — it uses 7-layer IP54/IP65 sealing and a 4-pin gold magnetic pogo-pin interface. Simply rest the glasses on the tactile desktop charging dock.',
+    faq_5_q: '5. How can I reach you for purchasing, technical details, or investment?',
+    faq_5_a: 'For pre-orders and procurement, contact our Purchasing Department. For in-depth technical details and investment discussions, reach out to our founding engineering team in the <a href="#iletisim" class="faq-link">Team &amp; Contact</a> section below.',
+    team_kicker: 'Team & Contact',
+    team_title: 'Reach the Right Department Directly',
+    team_subtitle: 'Connect directly with our sales team for purchasing and pre-orders, or speak with our founding software and embedded systems developers for technical details, pilot programs, and investment.',
+    filter_aria: 'Department Filter',
+    filter_all: 'All Team (3)',
+    filter_sales: 'Purchasing Department',
+    filter_dev: 'Project Details & Investment',
+    dept_sales: 'Purchasing Department',
+    dept_dev: 'Project Details & Investment',
+    role_sales: 'Sales & Marketing',
+    role_dev: 'Software & Embedded Systems Developer',
+    purpose_yusuf: 'Reach out directly for individual pre-orders, institutional and municipal procurement, distribution, and marketing partnerships.',
+    purpose_arjin: 'Reach out directly for in-depth technical documentation, R&D collaboration, or scheduling an investment meeting.',
+    purpose_mehmet: 'Reach out directly for hardware and embedded architecture details, field pilot programs, or investment inquiries.',
+    btn_call: 'Call Now',
+    btn_copy: 'Copy',
+    email_label: 'Official Corporate Email',
+    btn_email: 'Send Email',
+    footer_desc: 'Making the Invisible Visible, and the Unheard Clear. Next-generation AI voice smart glasses engineered for blind and low-vision individuals.',
+    footer_nav_h: 'Quick Navigation',
+    footer_link_3d: '360° 3D Showcase',
+    footer_link_faq: 'Frequently Asked Questions',
+    footer_link_contact: 'Team & Department Contact',
+    footer_legal_h: 'Legal & Accessibility',
+    legal_privacy: 'Privacy Policy',
+    legal_kvkk: 'Data Protection Notice (KVKK)',
+    legal_a11y: 'Accessibility Statement',
+    legal_terms: 'Terms of Use',
+    footer_copy: '© 2026 Sesli Yoldaş. All rights reserved.',
+    footer_wcag: 'Compliant with WCAG 2.1 AA Web Accessibility Standards',
+    dock_aria: 'Audio Introduction Player',
+    dock_title: 'Sesli Yoldaş • Gemini Audio',
+    dock_progress_title: 'Click to seek',
+    dock_close_aria: 'Close player',
+    modal_default_title: 'Information',
+    modal_close: 'Close',
+  },
+  de: {
+    page_title: 'Sesli Yoldaş | KI-Smartbrille für blinde & sehbehinderte Menschen',
+    meta_desc: 'Sesli Yoldaş — Telefonfreie All-in-One-KI-Smartbrille mit 4G LTE, GPS und IP65-Regenschutz für blinde und sehbehinderte Menschen. Interaktiver 360°-3D-Showcase und natürliche Google-Gemini-Sprachführung.',
+    og_title: 'Sesli Yoldaş | KI-Smartbrille für blinde & sehbehinderte Menschen',
+    og_desc: 'Wir machen Unsichtbares sichtbar und Ungehörtes verständlich. Telefonfreies 4G LTE + GPS, 180° Offline-Hinderniserkennung, Echtzeit-OCR, Knochenschall-Audio und interaktive 360°-3D-Ansicht.',
+    og_locale: 'de_DE',
+    skip_link: 'Zum Hauptinhalt springen',
+    a11y_ribbon_aria: 'Barrierefreiheit und natürliche Sprachsteuerung',
+    ribbon_status: 'Assistive Technologie • WCAG 2.1 AA barrierefrei',
+    listen_top_aria: 'Website-Vorstellung mit natürlicher deutscher Gemini-Stimme anhören',
+    listen_top: 'Anhören',
+    listen_top_pause: 'Pause',
+    listen_hero: 'Audio-Vorstellung anhören',
+    listen_hero_pause: 'Vorstellung pausieren',
+    play_aria: 'Abspielen',
+    pause_aria: 'Pausieren',
+    toast_audio_play: 'Natürliche deutsche Gemini-Vorstellung wird abgespielt',
+    toast_audio_pause: 'Audio-Vorstellung pausiert',
+    toast_audio_err: 'Audio konnte nicht gestartet werden. Bitte erneut versuchen.',
+    toast_audio_done: 'Audio-Vorstellung beendet.',
+    toast_contrast_on: 'Hoher Kontrast (WCAG AAA) aktiviert',
+    toast_contrast_off: 'Zur Glas-Ansicht zurückgekehrt',
+    toast_font_on: 'Große Schrift (A+) aktiviert',
+    toast_font_off: 'Standard-Schriftgröße',
+    toast_copied: 'Kopiert: ',
+    toast_contact: 'Kontakt: ',
+    toast_lang_switched: 'Deutsche Oberfläche & Gemini-Audio aktiv',
+    contrast_aria: 'Hohen Kontrast umschalten',
+    contrast_btn: 'Hoher Kontrast',
+    font_aria: 'Schriftgröße umschalten',
+    font_btn: 'Große Schrift (A+)',
+    nav_aria: 'Hauptmenü',
+    brand_aria: 'Sesli Yoldaş Startseite',
+    logo_alt: 'Sesli Yoldaş Emblem',
+    brand_sub: 'KI-Sprach-Smartbrille',
+    nav_3d: '3D-Showcase',
+    nav_features: 'Funktionen',
+    nav_about: 'Über uns',
+    nav_faq: 'FAQ',
+    nav_contact: 'Team & Kontakt',
+    nav_cta: 'Kontakt aufnehmen',
+    mobile_menu_aria: 'Menü öffnen oder schließen',
+    hero_pill: 'Telefonfreies 4G LTE • GPS • IP65 • 180°-Sensor',
+    hero_title: 'Unsichtbares sichtbar,<br><span class="gradient-text">Ungehörtes verständlich</span> machen.',
+    hero_desc: '<strong>Sesli Yoldaş</strong> stärkt die Unabhängigkeit blinder und sehbehinderter Menschen: 180° Offline-Hinderniserkennung, 12-MP-KI-Umgebungs- und Texterkennung, hybride Audioübertragung und ein Familien-Notfallnetzwerk vereint in einer leichten Smartbrille.',
+    hero_btn_3d: 'In 360° 3D entdecken',
+    hero_badge_1: 'Freihändige Nutzung',
+    hero_badge_2: 'Natürliche KI-Stimme',
+    hero_badge_3: 'Magnetladen & IP65',
+    hero_3d_stage_aria: 'Sesli Yoldaş Titan-Smartbrille drehende 360-Grad-3D-Ansicht',
+    hero_3d_tag: 'Live-3D-Showcase • Titan + TR90',
+    hero_viewer_alt: 'Sesli Yoldaş Titan + TR90 Smartbrille in rotierender 3D-Ansicht',
+    hero_3d_more: '3D-Details ansehen →',
+    mini_1_t: '180°-Sensor',
+    mini_1_s: 'Dual-Laser + IP67 US',
+    mini_2_t: '12 MP + KI',
+    mini_2_s: 'Echtzeit-Szene & OCR',
+    mini_3_t: '4G + GPS',
+    mini_3_s: 'Familien-Notrufstandort',
+    metrics_aria: 'Zentrale technische Kennzahlen',
+    metric_1: 'Lokaler Offline-Hindernisreflex',
+    metric_2: 'Zielgewicht Grade-5-Titan + TR90',
+    metric_3: 'Front-Laser + symmetrischer Ultraschall',
+    metric_4: 'Regenschutz & 4-Pin-Magnetladung',
+    showcase_aria: 'Interaktiver 360-Grad-3D-Produkt-Showcase',
+    showcase_kicker: '360° Interaktive Hardware-Ansicht',
+    showcase_title: 'Entdecken Sie Yoldaş in drei Dimensionen',
+    showcase_subtitle: 'Drehen und prüfen Sie unser Serienmodell aus Grade-5-Titan und TR90, den funktionierenden Demo-Prototyp, das taktile Magnet-Ladedock sowie den realen Sitz auf einem menschlichen Kopf.',
+    stage_hint: 'Ziehen: 360° drehen • Scrollen: Zoomen',
+    ar_btn: 'Im Raum ansehen (AR)',
+    cam_bar_aria: '3D-Kamerawinkel',
+    cam_34: 'Vorne 3/4',
+    cam_front: 'Frontal',
+    cam_logo: 'YOLDAŞ Logo',
+    cam_top: 'Draufsicht',
+    cam_bottom: 'Unten Pogo-Pin',
+    rotate_pause: 'Rotation stoppen',
+    rotate_auto: 'Auto-Rotation',
+    panel_3d_aria: '3D-Modellauswahl und technische Daten',
+    selector_label: '3D-Modell wählen',
+    model_tabs_aria: '3D-Produktmodelle',
+    tab_ti_title: 'Titan + TR90 Hybrid',
+    tab_ti_sub: 'Serien-Flaggschiff • Grade-5-Titan + eSIM',
+    tab_demo_title: 'Demo Schwarz (MJF PA12)',
+    tab_demo_sub: 'Funktions-Prototyp • Nano-SIM + IP65',
+    tab_demo_pill: 'Demo',
+    tab_dock_title: 'Magnetische Ladestation',
+    tab_dock_sub: '4-Pin-Gold-Pogo-Pin • Taktiles Tisch-Dock',
+    tab_dock_pill: 'Dock',
+    tab_head_title: 'Sitz am Gesicht',
+    tab_head_sub: 'Echter 3D-Kopfscan • Ergonomie & Balance',
+    tab_head_pill: 'Gesicht',
+    feat_kicker: 'Smarte Hardware & KI',
+    feat_title: 'Entwickelt für ein selbstbestimmtes Leben',
+    feat_subtitle: 'Ein vollständiges Ökosystem assistiver Technologie, das Prozessor, Sensoren, Kamera und Mobilfunk direkt in den Brillenbügeln integriert — ganz ohne Gürteltasche.',
+    feat_1_title: '180° Offline-Hindernisschutz',
+    feat_1_desc: 'Zwei vordere Laser-ToF-Sensoren und symmetrische IP67-Ultraschallsensoren melden Hindernisse auf Kopf- und Brusthöhe innerhalb von 30 Millisekunden per Vibration — völlig ohne Internet.',
+    feat_1_tag: 'Offline-Sicherheitsschicht',
+    feat_2_title: 'Telefonfreies 4G LTE, Wi-Fi 6 & GPS',
+    feat_2_desc: 'Dank integrierter SIM-Karte, Wi-Fi 6 und GPS im Bügel führt Sie die Brille per Sprachbefehl Schritt für Schritt zur nächsten Apotheke — auch ohne Smartphone.',
+    feat_2_tag: 'Vollständig eigenständig',
+    feat_3_title: '12-MP-Kamera & Echtzeit-OCR',
+    feat_3_desc: 'Liest Bushaltestellen, Straßenschilder, Medikamentenschachteln, Preisschilder, Geldscheine und Dokumente zuverlässig auf Augenhöhe vor.',
+    feat_4_title: 'Hybrid-Audio + Knochenschall',
+    feat_4_desc: 'Glasklare Sprachführung am linken Ohr auch bei Straßenlärm, kombiniert mit offenem Knochenschall rechts, damit der Verkehr hörbar bleibt.',
+    feat_5_title: 'IP65 & Familien-Notfallnetzwerk',
+    feat_5_desc: 'Geschlossener magnetischer Pogo-Pin-Anschluss für sicheren Einsatz bei Regen; im Notfall werden Live-GPS-Standort und Foto sofort an Angehörige gesendet.',
+    about_img_alt: 'Sesli Yoldaş Markenbild',
+    about_kicker: 'Unsere Mission',
+    about_title: 'Freihändig, verständlich und sicher im Alltag',
+    about_p1: '<strong>Sesli Yoldaş</strong> ist ein innovatives Assistenztechnologie-Projekt für blinde und sehbehinderte Menschen. Es erfasst die Umgebung direkt aus der Blickrichtung des Trägers und liefert präzise, natürliche Sprachhinweise in Echtzeit.',
+    about_p2: 'Durch den Wegfall von Gürteleinheit und Smartphone bleibt die Balance erhalten, der Langstock lässt sich ungehindert nutzen und Verkehrsgeräusche bleiben dank Knochenschall natürlich hörbar.',
+    about_c1: 'Natürliche Sprachoberfläche',
+    about_c2: 'Telefonfreies 4G + Wi-Fi + GPS',
+    about_c3: '7-lagiger IP65-Regenschutz',
+    about_c4: 'WCAG 2.1 AA Barrierefreiheit',
+    faq_kicker: 'Hilfe & Infos',
+    faq_title: 'Häufig gestellte Fragen',
+    faq_subtitle: 'Antworten zu Alltagsnutzung, Haltbarkeit, Beschaffung und Investitionsgesprächen.',
+    faq_1_q: '1. Brauche ich beim Tragen der Brille zusätzlich ein Smartphone in der Hand?',
+    faq_1_a: 'Nein. Prozessor, 4G SIM / Wi-Fi 6, GPS, 12-MP-Kamera, Sensoren und Mikrofone sind vollständig in den Bügeln integriert und komplett per Sprache steuerbar.',
+    faq_2_q: '2. Blockiert das Hybrid-Audiosystem Verkehrs- und Umgebungsgeräusche?',
+    faq_2_a: 'Nein. Der rechte Knochenschall-Wandler lässt den Gehörgang offen für Warnungen, während der linke Ohrhörer die Sprachführung selbst im Stadtverkehr klar überträgt.',
+    faq_3_q: '3. Funktioniert die Nahbereichs-Hinderniserkennung auch ohne Internet?',
+    faq_3_a: 'Ja. Die doppelten Laser-ToF- und IP67-Ultraschallsensoren arbeiten komplett lokal auf dem Gerät und warnen innerhalb von 30 ms auch offline.',
+    faq_4_q: '4. Ist die Brille regentauglich und wie wird sie geladen?',
+    faq_4_a: 'Ja. Ohne offenen USB-Port schützt eine 7-lagige IP54/IP65-Versiegelung mit 4-Pin-Gold-Pogo-Pin. Einfach auf die taktile Tisch-Ladestation legen.',
+    faq_5_q: '5. Wie erreiche ich Sie für Kauf, Technikdetails oder Investitionen?',
+    faq_5_a: 'Für Vorbestellungen wenden Sie sich an unseren Einkauf/Vertrieb. Für technische Details und Investitionen erreichen Sie unser Gründerteam direkt im Bereich <a href="#iletisim" class="faq-link">Team &amp; Kontakt</a> unten.',
+    team_kicker: 'Team & Kontakt',
+    team_title: 'Direkt zur richtigen Abteilung',
+    team_subtitle: 'Sprechen Sie für Kauf und Vorbestellungen mit unserem Vertriebsteam oder für Technikdetails, Pilotprojekte und Investitionen direkt mit unseren Gründern.',
+    filter_aria: 'Abteilungsfilter',
+    filter_all: 'Gesamtes Team (3)',
+    filter_sales: 'Vertrieb & Beschaffung',
+    filter_dev: 'Technikdetails & Investment',
+    dept_sales: 'Vertrieb & Beschaffung',
+    dept_dev: 'Technikdetails & Investment',
+    role_sales: 'Vertrieb & Marketing',
+    role_dev: 'Software- & Embedded-Entwickler',
+    purpose_yusuf: 'Direkter Kontakt für private Vorbestellungen, kommunale/institutionelle Beschaffung, Vertriebspartner und Marketing.',
+    purpose_arjin: 'Direkter Kontakt für detaillierte technische Dokumentation, F&E-Kooperationen oder Investitionsgespräche.',
+    purpose_mehmet: 'Direkter Kontakt für Hardware- und Embedded-Architektur, Pilotprogramme oder Investorenanfragen.',
+    btn_call: 'Jetzt anrufen',
+    btn_copy: 'Kopieren',
+    email_label: 'Offizielle geschäftliche E-Mail',
+    btn_email: 'E-Mail senden',
+    footer_desc: 'Wir machen Unsichtbares sichtbar und Ungehörtes verständlich. KI-Sprach-Smartbrille für blinde und sehbehinderte Menschen.',
+    footer_nav_h: 'Schnellzugriff',
+    footer_link_3d: '360°-3D-Showcase',
+    footer_link_faq: 'Häufig gestellte Fragen',
+    footer_link_contact: 'Team & Kontakt',
+    footer_legal_h: 'Rechtliches & Barrierefreiheit',
+    legal_privacy: 'Datenschutzrichtlinie',
+    legal_kvkk: 'Datenschutzhinweis (KVKK)',
+    legal_a11y: 'Erklärung zur Barrierefreiheit',
+    legal_terms: 'Nutzungsbedingungen',
+    footer_copy: '© 2026 Sesli Yoldaş. Alle Rechte vorbehalten.',
+    footer_wcag: 'Konform mit den Web-Standards WCAG 2.1 AA',
+    dock_aria: 'Audio-Vorstellungsplayer',
+    dock_title: 'Sesli Yoldaş • Gemini Audio',
+    dock_progress_title: 'Zum Spulen klicken',
+    dock_close_aria: 'Player schließen',
+    modal_default_title: 'Informationen',
+    modal_close: 'Schließen',
+  },
+  fr: {
+    page_title: 'Sesli Yoldaş | Lunettes intelligentes IA pour personnes aveugles et malvoyantes',
+    meta_desc: 'Sesli Yoldaş — Lunettes intelligentes tout-en-un sans téléphone avec 4G LTE, GPS et protection IP65 contre la pluie pour les personnes aveugles et malvoyantes. Vitrine 3D à 360° et narration naturelle Google Gemini.',
+    og_title: 'Sesli Yoldaş | Lunettes intelligentes IA pour aveugles et malvoyants',
+    og_desc: 'Nous rendons l’invisible visible et l’inaudible clair. 4G LTE + GPS sans téléphone, détection d’obstacles hors ligne à 180°, OCR IA en temps réel, audio à conduction osseuse et vitrine 3D à 360°.',
+    og_locale: 'fr_FR',
+    skip_link: 'Aller au contenu principal',
+    a11y_ribbon_aria: 'Outils d’accessibilité et narration naturelle',
+    ribbon_status: 'Technologie d’assistance • Accessible WCAG 2.1 AA',
+    listen_top_aria: 'Écouter la présentation avec la voix naturelle Gemini en français',
+    listen_top: 'Écouter',
+    listen_top_pause: 'Pause',
+    listen_hero: 'Écouter la présentation',
+    listen_hero_pause: 'Mettre en pause',
+    play_aria: 'Lire',
+    pause_aria: 'Pause',
+    toast_audio_play: 'Lecture de la présentation Gemini en français',
+    toast_audio_pause: 'Narration audio en pause',
+    toast_audio_err: 'Impossible de lancer l’audio. Veuillez réessayer.',
+    toast_audio_done: 'Présentation audio terminée.',
+    toast_contrast_on: 'Contraste élevé (WCAG AAA) activé',
+    toast_contrast_off: 'Retour au mode glassmorphisme',
+    toast_font_on: 'Grande police (A+) activée',
+    toast_font_off: 'Taille de texte standard',
+    toast_copied: 'Copié : ',
+    toast_contact: 'Contact : ',
+    toast_lang_switched: 'Interface française et audio Gemini actifs',
+    contrast_aria: 'Activer ou désactiver le contraste élevé',
+    contrast_btn: 'Contraste élevé',
+    font_aria: 'Agrandir ou réduire le texte',
+    font_btn: 'Grand texte (A+)',
+    nav_aria: 'Menu principal',
+    brand_aria: 'Accueil Sesli Yoldaş',
+    logo_alt: 'Emblème Sesli Yoldaş',
+    brand_sub: 'Lunettes vocales IA',
+    nav_3d: 'Vitrine 3D',
+    nav_features: 'Fonctions',
+    nav_about: 'À propos',
+    nav_faq: 'FAQ',
+    nav_contact: 'Équipe & Contact',
+    nav_cta: 'Nous contacter',
+    mobile_menu_aria: 'Ouvrir ou fermer le menu',
+    hero_pill: '4G LTE sans téléphone • GPS • IP65 • Capteur 180°',
+    hero_title: 'Rendre l’invisible visible,<br><span class="gradient-text">et l’inaudible clair</span>.',
+    hero_desc: 'Renforçant l’autonomie des personnes aveugles et malvoyantes, <strong>Sesli Yoldaş</strong> réunit détection d’obstacles hors ligne à 180°, lecture de scènes et textes par IA 12 MP, audio hybride et réseau de sécurité familial dans une monture légère.',
+    hero_btn_3d: 'Explorer en 3D 360°',
+    hero_badge_1: 'Utilisation mains libres',
+    hero_badge_2: 'Voix IA naturelle',
+    hero_badge_3: 'Charge magnétique & IP65',
+    hero_3d_stage_aria: 'Vitrine 3D rotative à 360 degrés des lunettes Titane Sesli Yoldaş',
+    hero_3d_tag: 'Vitrine 3D en direct • Titane + TR90',
+    hero_viewer_alt: 'Lunettes intelligentes Sesli Yoldaş Titane + TR90 en rotation 3D',
+    hero_3d_more: 'Voir la 3D en détail →',
+    mini_1_t: 'Capteur 180°',
+    mini_1_s: 'Double Laser + IP67 US',
+    mini_2_t: '12 MP + IA',
+    mini_2_s: 'Scène & OCR en direct',
+    mini_3_t: '4G + GPS',
+    mini_3_s: 'SOS Famille en direct',
+    metrics_aria: 'Indicateurs techniques clés',
+    metric_1: 'Réflexe obstacle local hors ligne',
+    metric_2: 'Objectif Titane Grade 5 + TR90',
+    metric_3: 'Laser frontal + ultrasons symétriques',
+    metric_4: 'Protection pluie & charge pogo-pin 4 broches',
+    showcase_aria: 'Vitrine produit 3D interactive à 360 degrés',
+    showcase_kicker: 'Inspection matérielle 3D à 360°',
+    showcase_title: 'Découvrez Yoldaş en trois dimensions',
+    showcase_subtitle: 'Faites pivoter notre modèle de série Titane Grade 5 + TR90, notre prototype de démonstration fonctionnel, la station magnétique tactile et le rendu réel sur un visage humain.',
+    stage_hint: 'Glisser : tourner à 360° • Molette : zoomer',
+    ar_btn: 'Voir chez vous (AR)',
+    cam_bar_aria: 'Angles de caméra 3D',
+    cam_34: 'Avant 3/4',
+    cam_front: 'Face',
+    cam_logo: 'Logo YOLDAŞ',
+    cam_top: 'Vue dessus',
+    cam_bottom: 'Dessous Pogo-Pin',
+    rotate_pause: 'Arrêter rotation',
+    rotate_auto: 'Rotation auto',
+    panel_3d_aria: 'Sélection de modèle 3D et caractéristiques',
+    selector_label: 'Choisir un modèle 3D',
+    model_tabs_aria: 'Modèles 3D du produit',
+    tab_ti_title: 'Hybride Titane + TR90',
+    tab_ti_sub: 'Modèle de série • Titane Grade 5 + eSIM',
+    tab_demo_title: 'Démo Noir (MJF PA12)',
+    tab_demo_sub: 'Prototype fonctionnel • Nano-SIM + IP65',
+    tab_demo_pill: 'Démo',
+    tab_dock_title: 'Station de charge magnétique',
+    tab_dock_sub: 'Pogo-Pin or 4 broches • Dock tactile',
+    tab_dock_pill: 'Dock',
+    tab_head_title: 'Porté sur visage',
+    tab_head_sub: 'Scan 3D anthropométrique • Ergonomie',
+    tab_head_pill: 'Visage',
+    feat_kicker: 'Matériel intelligent & IA',
+    feat_title: 'Conçu pour une vie autonome',
+    feat_subtitle: 'Un écosystème complet intégrant processeur, capteurs, caméra et connectivité cellulaire dans les branches — sans aucun boîtier à la ceinture.',
+    feat_1_title: 'Protection obstacles 180° hors ligne',
+    feat_1_desc: 'Deux capteurs laser ToF frontaux et des ultrasons IP67 symétriques détectent les obstacles à hauteur de tête et de poitrine en 30 ms par vibration locale, même sans internet.',
+    feat_1_tag: 'Couche de sécurité hors ligne',
+    feat_2_title: '4G LTE, Wi-Fi 6 & GPS sans téléphone',
+    feat_2_desc: 'Avec carte SIM, Wi-Fi 6 et GPS intégrés dans la branche, la navigation vocale pas à pas fonctionne même si vous laissez votre téléphone chez vous.',
+    feat_2_tag: 'Connectivité 100 % autonome',
+    feat_3_title: 'Caméra 12 MP & OCR temps réel',
+    feat_3_desc: 'Lit à voix haute arrêts de bus, panneaux de rue, boîtes de médicaments, étiquettes, billets et documents à hauteur des yeux.',
+    feat_4_title: 'Audio hybride + conduction osseuse',
+    feat_4_desc: 'Guidage vocal cristallin à gauche même en rue bruyante, associé à la conduction osseuse ouverte à droite pour continuer à entendre la circulation.',
+    feat_5_title: 'IP65 & réseau familial d’urgence',
+    feat_5_desc: 'Charge magnétique pogo-pin sans port exposé pour affronter la pluie ; une seule commande envoie position GPS en direct et photo aux proches.',
+    about_img_alt: 'Visuel de marque Sesli Yoldaş',
+    about_kicker: 'Notre mission',
+    about_title: 'Un quotidien mains libres, clair et sécurisé',
+    about_p1: '<strong>Sesli Yoldaş</strong> est un projet de technologie d’assistance conçu pour renforcer le lien des personnes aveugles et malvoyantes avec le monde extérieur, grâce à un guidage vocal instantané et naturel.',
+    about_p2: 'Sans boîtier de ceinture ni téléphone en main, son ergonomie légère et son audio à conduction osseuse préservent l’équilibre, l’usage de la canne blanche et l’écoute du trafic.',
+    about_c1: 'Interface vocale naturelle',
+    about_c2: '4G + Wi-Fi + GPS sans téléphone',
+    about_c3: 'Protection pluie IP65 à 7 couches',
+    about_c4: 'Accessibilité WCAG 2.1 AA',
+    faq_kicker: 'Aide & Infos',
+    faq_title: 'Questions fréquentes',
+    faq_subtitle: 'Réponses sur l’usage quotidien, la robustesse, l’achat et les investissements.',
+    faq_1_q: '1. Faut-il tenir un smartphone en plus des lunettes ?',
+    faq_1_a: 'Non. Le processeur, la 4G SIM / Wi-Fi 6, le GPS, la caméra 12 MP, les capteurs et les microphones sont intégrés aux branches et pilotables entièrement à la voix.',
+    faq_2_q: '2. Le système audio hybride bloque-t-il les bruits de la circulation ?',
+    faq_2_a: 'Non. Le transducteur à conduction osseuse droit garde l’oreille ouverte pour les alertes d’obstacles tandis que l’écouteur gauche assure une voix limpide.',
+    faq_3_q: '3. La détection d’obstacles fonctionne-t-elle sans internet ?',
+    faq_3_a: 'Oui. Les capteurs laser ToF et ultrasoniques IP67 fonctionnent entièrement en local et avertissent en moins de 30 ms même hors ligne.',
+    faq_4_q: '4. Peut-on les porter sous la pluie et comment se rechargent-elles ?',
+    faq_4_a: 'Oui. Sans port USB exposé, elles disposent d’une étanchéité IP54/IP65 à 7 couches et de contacts magnétiques pogo-pin or sur station tactile.',
+    faq_5_q: '5. Comment vous contacter pour acheter, en savoir plus ou investir ?',
+    faq_5_a: 'Contactez notre service Achats pour les précommandes, ou nos développeurs fondateurs pour les détails techniques et investissements dans la section <a href="#iletisim" class="faq-link">Équipe &amp; Contact</a> ci-dessous.',
+    team_kicker: 'Équipe & Contact',
+    team_title: 'Contactez directement le bon service',
+    team_subtitle: 'Échangez directement avec nos ventes pour les précommandes, ou avec nos fondateurs logiciels et embarqués pour les détails techniques, pilotes et investissements.',
+    filter_aria: 'Filtre de département',
+    filter_all: 'Toute l’équipe (3)',
+    filter_sales: 'Service Achats & Ventes',
+    filter_dev: 'Détails techniques & Investissement',
+    dept_sales: 'Service Achats & Ventes',
+    dept_dev: 'Détails techniques & Investissement',
+    role_sales: 'Ventes & Marketing',
+    role_dev: 'Développeur Logiciel & Systèmes Embarqués',
+    purpose_yusuf: 'Précommandes individuelles, appels d’offres municipaux et institutionnels, distribution et partenariats marketing.',
+    purpose_arjin: 'Documentation technique détaillée, collaborations R&D et planification d’entretiens d’investissement.',
+    purpose_mehmet: 'Architecture matérielle et embarquée, programmes pilotes sur le terrain et demandes d’investisseurs.',
+    btn_call: 'Appeler',
+    btn_copy: 'Copier',
+    email_label: 'E-mail officiel',
+    btn_email: 'Envoyer un e-mail',
+    footer_desc: 'Nous rendons l’invisible visible et l’inaudible clair. Lunettes intelligentes vocales IA pour personnes aveugles et malvoyantes.',
+    footer_nav_h: 'Navigation rapide',
+    footer_link_3d: 'Vitrine 3D à 360°',
+    footer_link_faq: 'Questions fréquentes',
+    footer_link_contact: 'Équipe & Contact',
+    footer_legal_h: 'Mentions légales & Accessibilité',
+    legal_privacy: 'Politique de confidentialité',
+    legal_kvkk: 'Protection des données (KVKK)',
+    legal_a11y: 'Déclaration d’accessibilité',
+    legal_terms: 'Conditions d’utilisation',
+    footer_copy: '© 2026 Sesli Yoldaş. Tous droits réservés.',
+    footer_wcag: 'Conforme aux standards WCAG 2.1 AA',
+    dock_aria: 'Lecteur de présentation audio',
+    dock_title: 'Sesli Yoldaş • Gemini Audio',
+    dock_progress_title: 'Cliquer pour avancer',
+    dock_close_aria: 'Fermer le lecteur',
+    modal_default_title: 'Informations',
+    modal_close: 'Fermer',
+  },
+  ja: {
+    page_title: 'Sesli Yoldaş | 視覚障害者・ロービジョン向け AI スマートグラス',
+    meta_desc: 'Sesli Yoldaş — 4G LTE・GPS・IP65 防雨対応、スマートフォン不要のオールインワン AI スマートグラス。360° 3D ショーケースと Google Gemini 自然音声ガイドをご体験ください。',
+    og_title: 'Sesli Yoldaş | 視覚障害者向け AI スマートグラス',
+    og_desc: '見えないものを見えるように、聞こえないものを分かりやすく。スマホ不要の 4G LTE + GPS、180° オフライン障害物検知、リアルタイム AI OCR、骨伝導ハイブリッド音声、360° 3D モデル。',
+    og_locale: 'ja_JP',
+    skip_link: 'メインコンテンツへ移動',
+    a11y_ribbon_aria: 'アクセシビリティおよび自然音声ツール',
+    ribbon_status: '支援技術 • WCAG 2.1 AA 準拠',
+    listen_top_aria: '自然な日本語 Gemini 音声で紹介を聴く',
+    listen_top: '音声で聴く',
+    listen_top_pause: '一時停止',
+    listen_hero: '音声紹介を聴く',
+    listen_hero_pause: '紹介を一時停止',
+    play_aria: '再生',
+    pause_aria: '一時停止',
+    toast_audio_play: '自然な日本語 Gemini ナレーションを再生中',
+    toast_audio_pause: '音声紹介を一時停止しました',
+    toast_audio_err: '音声を再生できませんでした。もう一度お試しください。',
+    toast_audio_done: '音声紹介が終了しました。',
+    toast_contrast_on: 'ハイコントラスト (WCAG AAA) を有効にしました',
+    toast_contrast_off: 'ガラス表示に戻りました',
+    toast_font_on: '大きな文字 (A+) を有効にしました',
+    toast_font_off: '標準の文字サイズに戻りました',
+    toast_copied: 'コピーしました: ',
+    toast_contact: '連絡先: ',
+    toast_lang_switched: '日本語インターフェースと Gemini 音声に切り替えました',
+    contrast_aria: 'ハイコントラストモードを切り替え',
+    contrast_btn: 'ハイコントラスト',
+    font_aria: '文字サイズを切り替え',
+    font_btn: '大文字 (A+)',
+    nav_aria: 'メインメニュー',
+    brand_aria: 'Sesli Yoldaş ホーム',
+    logo_alt: 'Sesli Yoldaş ロゴ',
+    brand_sub: 'AI 音声スマートグラス',
+    nav_3d: '3D 展示',
+    nav_features: '機能',
+    nav_about: '私たちについて',
+    nav_faq: 'よくある質問',
+    nav_contact: 'チーム・連絡先',
+    nav_cta: 'お問い合わせ',
+    mobile_menu_aria: 'メニューを開閉',
+    hero_pill: 'スマホ不要 4G LTE • GPS • IP65 • 180° センサー',
+    hero_title: '見えないものを見えるように、<br><span class="gradient-text">聞こえないものを分かりやすく</span>。',
+    hero_desc: '視覚障害のある方やロービジョンの方向けの <strong>Sesli Yoldaş</strong> は、180° オフライン障害物検知、1200 万画素 AI 情景・文字読み上げ、ハイブリッド骨伝導音声、家族への緊急通知を軽量フレームに統合しました。',
+    hero_btn_3d: '360° 3D で見る',
+    hero_badge_1: 'ハンズフリー操作',
+    hero_badge_2: '自然な表現の AI 音声',
+    hero_badge_3: 'マグネット充電 & IP65',
+    hero_3d_stage_aria: 'Sesli Yoldaş チタンスマートグラス 360度回転 3D ショーケース',
+    hero_3d_tag: 'ライブ 3D 展示 • チタン + TR90',
+    hero_viewer_alt: 'Sesli Yoldaş チタン + TR90 スマートグラスの自動回転 3D モデル',
+    hero_3d_more: '詳細 3D を見る →',
+    mini_1_t: '180° センサー',
+    mini_1_s: 'デュアルレーザー + IP67',
+    mini_2_t: '12 MP + AI',
+    mini_2_s: 'リアルタイム情景 & OCR',
+    mini_3_t: '4G + GPS',
+    mini_3_s: '家族への緊急位置通知',
+    metrics_aria: '主な技術指標',
+    metric_1: 'オフライン障害物検知レスポンス',
+    metric_2: 'グレード5チタン + TR90 目標重量',
+    metric_3: '前面レーザー + 対称超音波スキャン',
+    metric_4: '防雨性能 & 4ピン・マグネット充電',
+    showcase_aria: '360度インタラクティブ 3D 製品ショーケース',
+    showcase_kicker: '360° インタラクティブ設計ビュー',
+    showcase_title: 'Yoldaş を立体で体感する',
+    showcase_subtitle: '量産フラッグシップのチタン + TR90 モデル、動作デモ試作機、触覚マグネット充電ドック、そして実際の頭部装着イメージを自由に回転させてご確認いただけます。',
+    stage_hint: 'ドラッグ: 360° 回転 • スクロール: 拡大縮小',
+    ar_btn: '実寸で配置 (AR)',
+    cam_bar_aria: '3D カメラアングル',
+    cam_34: '斜め前',
+    cam_front: '正面',
+    cam_logo: 'YOLDAŞ ロゴ',
+    cam_top: '上面',
+    cam_bottom: '底面ポゴピン',
+    rotate_pause: '回転を停止',
+    rotate_auto: '自動回転',
+    panel_3d_aria: '3D モデル選択と仕様',
+    selector_label: '3D モデルを選択',
+    model_tabs_aria: '3D 製品モデル',
+    tab_ti_title: 'チタン + TR90 ハイブリッド',
+    tab_ti_sub: '量産フラッグシップ • チタン + eSIM',
+    tab_demo_title: 'デモブラック (MJF PA12)',
+    tab_demo_sub: '動作デモ試作機 • Nano-SIM + IP65',
+    tab_demo_pill: 'デモ',
+    tab_dock_title: 'マグネット充電ドック',
+    tab_dock_sub: '4ピン金メッキ • 触覚ガイド付き',
+    tab_dock_pill: 'ドック',
+    tab_head_title: '装着イメージ',
+    tab_head_sub: '実測 3D 頭部スキャン • バランス設計',
+    tab_head_pill: '装着時',
+    feat_kicker: 'スマートハードウェア & AI',
+    feat_title: '自立した毎日のための設計',
+    feat_subtitle: '腰に付ける別ユニットをなくし、プロセッサ、センサー、カメラ、通信機能をすべてスマートなテンプルに収めた支援技術エコシステム。',
+    feat_1_title: '180° オフライン障害物保護',
+    feat_1_desc: '前面のデュアルレーザー ToF と左右対称 IP67 超音波センサーが、インターネット接続なしでも頭部・胸部の障害物を 30 ミリ秒で振動通知します。',
+    feat_1_tag: 'オフライン安全層',
+    feat_2_title: 'スマホ不要の 4G LTE / Wi-Fi 6 / GPS',
+    feat_2_desc: 'テンプル内蔵の SIM、Wi-Fi 6、GPS により、スマートフォンを持たずに出かけても音声コマンド一つで目的地まで案内します。',
+    feat_2_tag: '完全スタンドアロン通信',
+    feat_3_title: '1200 万画素カメラ & 高精度 OCR',
+    feat_3_desc: 'バス停、道路標識、お薬の箱、値札、紙幣、書類などを目線の高さから即座に読み取り、自然な音声でお知らせします。',
+    feat_4_title: 'ハイブリッド音声 + 骨伝導',
+    feat_4_desc: '左耳のクリアな音声ガイドと右耳のオープン型骨伝導を組み合わせ、騒がしい街中でも周囲の交通音をしっかり聞けます。',
+    feat_5_title: 'IP65 防雨 & 家族見守り SOS',
+    feat_5_desc: '露出した USB 端子のないマグネットポゴピンで雨天時も安心。緊急時には一言の音声でリアルタイム GPS 位置と写真を家族に送信します。',
+    about_img_alt: 'Sesli Yoldaş ブランドビジュアル',
+    about_kicker: '私たちのミッション',
+    about_title: 'ハンズフリーで、分かりやすく、安全な毎日へ',
+    about_p1: '<strong>Sesli Yoldaş</strong> は、視覚障害のある方やロービジョンの方がより自由に外出できるよう開発された次世代の支援技術プロジェクトです。装着者の視線から環境を捉え、必要な情報を正確かつ自然な音声でお伝えします。',
+    about_p2: '腰ユニットやスマートフォンを手に持つ必要をなくし、軽量エルゴノミクスと骨伝導ハイブリッド音声によって、白杖の操作性と周囲の音の聞き取りやすさを守ります。',
+    about_c1: '自然な表現の音声インターフェース',
+    about_c2: 'スマホ不要 4G + Wi-Fi + GPS',
+    about_c3: '7層 IP65 防雨構造',
+    about_c4: 'WCAG 2.1 AA アクセシビリティ',
+    faq_kicker: 'サポート & 情報',
+    faq_title: 'よくある質問',
+    faq_subtitle: '日常での使い方、耐久性、ご購入、投資に関するよくあるご質問をまとめました。',
+    faq_1_q: '1. 使用中にスマートフォンを別に持つ必要はありますか？',
+    faq_1_a: 'いいえ。プロセッサ、4G SIM / Wi-Fi 6、GPS、1200 万画素カメラ、センサー、マイクはすべてフレームに内蔵されており、音声だけで操作できます。',
+    faq_2_q: '2. ハイブリッド音声は周囲の交通音や人の声を遮りますか？',
+    faq_2_a: 'いいえ。右側の骨伝導ユニットが耳穴を塞がずに警告を伝え、左側のイヤホンが騒音下でも明瞭な音声ガイドを届けます。',
+    faq_3_q: '3. 障害物検知はインターネットがなくても動きますか？',
+    faq_3_a: 'はい。デュアルレーザー ToF と IP67 超音波センサーは端末内でローカル処理されるため、オフラインでも 30 ミリ秒で警告します。',
+    faq_4_q: '4. 雨の日でも使えますか？充電方法は？',
+    faq_4_a: 'はい。露出した USB 端子はなく、7 層 IP54/IP65 密閉構造と 4 ピン金メッキ・マグネット充電を採用しています。触覚ガイド付きドックに置くだけです。',
+    faq_5_q: '5. 購入・技術詳細・投資のご相談はどこから連絡できますか？',
+    faq_5_a: 'ご予約・ご購入は購買営業部門へ、技術詳細や投資のご相談は下記の <a href="#iletisim" class="faq-link">チーム・連絡先</a> から開発創業者チームへ直接ご連絡ください。',
+    team_kicker: 'チーム・連絡先',
+    team_title: '担当部門へ直接お問い合わせください',
+    team_subtitle: 'ご購入やご予約は営業部門へ、技術詳細・実証実験・投資のご相談はソフトウェア・組込みシステム開発チームへ直接ご連絡いただけます。',
+    filter_aria: '部門フィルター',
+    filter_all: '全チーム (3)',
+    filter_sales: '購買・営業部門',
+    filter_dev: '技術詳細・投資相談',
+    dept_sales: '購買・営業部門',
+    dept_dev: '技術詳細・投資相談',
+    role_sales: 'セールス & マーケティング',
+    role_dev: 'ソフトウェア・組込みシステム開発者',
+    purpose_yusuf: '個人向けご予約、法人・自治体向け導入、販売代理店およびマーケティング提携のご相談窓口です。',
+    purpose_arjin: '技術仕様の詳細、研究開発コラボレーション、投資に関するお打ち合わせはこちらからご連絡ください。',
+    purpose_mehmet: 'ハードウェア・組込み設計、実証実験（パイロット）、投資に関するご相談はこちらからご連絡ください。',
+    btn_call: '電話する',
+    btn_copy: 'コピー',
+    email_label: '公式メール',
+    btn_email: 'メールを送る',
+    footer_desc: '見えないものを見えるように、聞こえないものを分かりやすく。視覚障害者・ロービジョン向け AI 音声スマートグラス。',
+    footer_nav_h: 'クイックナビ',
+    footer_link_3d: '360° 3D 展示',
+    footer_link_faq: 'よくある質問',
+    footer_link_contact: 'チーム・連絡先',
+    footer_legal_h: '法務・アクセシビリティ',
+    legal_privacy: 'プライバシーポリシー',
+    legal_kvkk: '個人情報保護方針 (KVKK)',
+    legal_a11y: 'アクセシビリティ声明',
+    legal_terms: '利用規約',
+    footer_copy: '© 2026 Sesli Yoldaş. All rights reserved.',
+    footer_wcag: 'WCAG 2.1 AA ウェブアクセシビリティ準拠',
+    dock_aria: '音声紹介プレーヤー',
+    dock_title: 'Sesli Yoldaş • Gemini Audio',
+    dock_progress_title: 'クリックしてシーク',
+    dock_close_aria: 'プレーヤーを閉じる',
+    modal_default_title: 'ご案内',
+    modal_close: '閉じる',
+  },
+};
+
+let currentLang = 'tr';
+function t(key) {
+  const dict = I18N[currentLang] || I18N.tr;
+  return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (I18N.tr[key] || '');
+}
 
 function showToast(message) {
   const toast = document.getElementById('toast');
@@ -1137,7 +2050,7 @@ function formatTime(sec) {
   return `${m}:${s < 10 ? '0' : ''}${s}`;
 }
 
-/* 1. Doğal Stüdyo Nöral Ses Oynatıcı (Sıfır Robotik Web Speech!) */
+/* 1. Doğal Stüdyo Nöral Ses Oynatıcı (Sıfır Robotik Web Speech! TR + EN Gemini 3.8 TTS) */
 function setupStudioAudio() {
   const audio = document.getElementById('narrationAudio');
   const topBtn = document.getElementById('readOverviewBtn');
@@ -1158,14 +2071,30 @@ function setupStudioAudio() {
       btn.setAttribute('aria-pressed', String(playing));
     });
     const topLabel = topBtn ? topBtn.querySelector('.a11y-label') : null;
-    if (topLabel) topLabel.textContent = playing ? 'Duraklat' : 'Sesli Dinle';
+    if (topLabel) topLabel.textContent = playing ? t('listen_top_pause') : t('listen_top');
     const heroLabel = heroBtn ? heroBtn.querySelector('.listen-label') : null;
-    if (heroLabel) heroLabel.textContent = playing ? 'Anlatımı Duraklat' : 'Sesli Tanıtımı Dinle';
+    if (heroLabel) heroLabel.textContent = playing ? t('listen_hero_pause') : t('listen_hero');
     if (dockPlay) {
       dockPlay.innerHTML = playing
         ? '<svg class="icon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>'
         : '<svg class="icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
-      dockPlay.setAttribute('aria-label', playing ? 'Duraklat' : 'Oynat');
+      dockPlay.setAttribute('aria-label', playing ? t('pause_aria') : t('play_aria'));
+    }
+  };
+
+  window.__refreshAudioLang = (switchSrc) => {
+    const targetSrc = AUDIO_SOURCES[currentLang] || AUDIO_SOURCES.tr;
+    const currentAttr = audio.getAttribute('src') || '';
+    if (switchSrc && currentAttr !== targetSrc) {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.setAttribute('src', targetSrc);
+      audio.load();
+      if (progressFill) progressFill.style.width = '0%';
+      if (timeEl) timeEl.textContent = '0:00 / 0:00';
+      setPlayingUI(false);
+    } else {
+      setPlayingUI(!audio.paused);
     }
   };
 
@@ -1175,14 +2104,14 @@ function setupStudioAudio() {
         if (dock) dock.classList.add('show');
         await audio.play();
         setPlayingUI(true);
-        showToast('Doğal Türkçe sesli tanıtım oynatılıyor');
+        showToast(t('toast_audio_play'));
       } else {
         audio.pause();
         setPlayingUI(false);
-        showToast('Sesli tanıtım duraklatıldı');
+        showToast(t('toast_audio_pause'));
       }
     } catch {
-      showToast('Ses dosyası başlatılamadı, lütfen tekrar deneyin.');
+      showToast(t('toast_audio_err'));
     }
   };
 
@@ -1209,7 +2138,7 @@ function setupStudioAudio() {
   audio.addEventListener('ended', () => {
     setPlayingUI(false);
     if (progressFill) progressFill.style.width = '100%';
-    showToast('Sesli tanıtım tamamlandı.');
+    showToast(t('toast_audio_done'));
   });
 
   if (progressBar) {
@@ -1232,7 +2161,7 @@ function setupAccessibility() {
       const isHigh = document.body.classList.contains('high-contrast');
       contrastBtn.classList.toggle('active', isHigh);
       contrastBtn.setAttribute('aria-pressed', String(isHigh));
-      showToast(isHigh ? 'Yüksek kontrast (WCAG AAA) açıldı' : 'Cam tasarım görünümüne dönüldü');
+      showToast(isHigh ? t('toast_contrast_on') : t('toast_contrast_off'));
     });
   }
 
@@ -1242,7 +2171,7 @@ function setupAccessibility() {
       const isLarge = document.documentElement.classList.contains('large-font');
       fontBtn.classList.toggle('active', isLarge);
       fontBtn.setAttribute('aria-pressed', String(isLarge));
-      showToast(isLarge ? 'Büyük yazı boyutu (A+) açıldı' : 'Standart yazı boyutu');
+      showToast(isLarge ? t('toast_font_on') : t('toast_font_off'));
     });
   }
 }
@@ -1281,7 +2210,7 @@ function setupScrollEffects() {
   }
 }
 
-/* 4. 360° 3D Vitrin Kontrolü */
+/* 4. 360° 3D Vitrin Kontrolü (TR / EN) */
 function setup3DShowcase() {
   const viewer = document.getElementById('yoldasViewer');
   const loadingBar = document.getElementById('loadingBar');
@@ -1292,61 +2221,288 @@ function setup3DShowcase() {
   const MODELS = {
     titanyum: {
       src: 'models/yoldas_titanyum_tr90.glb',
-      alt: 'Sesli Yoldaş Titanyum + TR90 Akıllı Gözlük 3D Modeli',
-      eyebrow: 'SERİ ÜRETİM AMİRAL GEMİSİ',
-      title: 'YOLDAŞ Titanyum + TR90',
-      desc: 'CNC Grade-5 fırçalanmış titanyum ön iskelet ve %100 RF geçirgen ultra-ince TR90 saplar. Telefonsuz 4G eSIM, dahili GPS, 12 MP kamera ve IP65 yağmur koruması tek parçada.',
       orbit: '-28deg 78deg auto',
-      specs: [
-        ['Gövde Malzemesi', 'Grade-5 Titanyum + TR90'],
-        ['Hedef Ağırlık', '48 – 53 gram'],
-        ['Bağlantı', '4G eSIM + Wi-Fi 6 + GPS'],
-        ['Su Koruması', 'IP65 + Manyetik Pogo-Pin'],
-      ],
+      tr: {
+        alt: 'Sesli Yoldaş Titanyum + TR90 Akıllı Gözlük 3D Modeli',
+        eyebrow: 'SERİ ÜRETİM AMİRAL GEMİSİ',
+        title: 'YOLDAŞ Titanyum + TR90',
+        desc: 'CNC Grade-5 fırçalanmış titanyum ön iskelet ve %100 RF geçirgen ultra-ince TR90 saplar. Telefonsuz 4G eSIM, dahili GPS, 12 MP kamera ve IP65 yağmur koruması tek parçada.',
+        specs: [
+          ['Gövde Malzemesi', 'Grade-5 Titanyum + TR90'],
+          ['Hedef Ağırlık', '48 – 53 gram'],
+          ['Bağlantı', '4G eSIM + Wi-Fi 6 + GPS'],
+          ['Su Koruması', 'IP65 + Manyetik Pogo-Pin'],
+        ],
+      },
+      en: {
+        alt: 'Sesli Yoldaş Titanium + TR90 Smart Glasses 3D Model',
+        eyebrow: 'PRODUCTION FLAGSHIP',
+        title: 'YOLDAŞ Titanium + TR90',
+        desc: 'CNC-machined Grade-5 brushed titanium front frame paired with 100% RF-transparent ultra-slim TR90 temples. Phone-free 4G eSIM, built-in GPS, 12 MP camera, and IP65 rain protection in one piece.',
+        specs: [
+          ['Frame Material', 'Grade-5 Titanium + TR90'],
+          ['Target Weight', '48 – 53 grams'],
+          ['Connectivity', '4G eSIM + Wi-Fi 6 + GPS'],
+          ['Water Protection', 'IP65 + Magnetic Pogo-Pin'],
+        ],
+      },
+      de: {
+        alt: 'Sesli Yoldaş Titan + TR90 Smartbrille 3D-Modell',
+        eyebrow: 'SERIEN-FLAGGSCHIFF',
+        title: 'YOLDAŞ Titan + TR90',
+        desc: 'CNC-gefräste Front aus gebürstetem Grade-5-Titan und 100 % HF-durchlässige, ultraschlanke TR90-Bügel. Telefonfreies 4G eSIM, GPS, 12-MP-Kamera und IP65-Regenschutz in einem Stück.',
+        specs: [
+          ['Rahmenmaterial', 'Grade-5-Titan + TR90'],
+          ['Zielgewicht', '48 – 53 Gramm'],
+          ['Konnektivität', '4G eSIM + Wi-Fi 6 + GPS'],
+          ['Wasserschutz', 'IP65 + Magnet-Pogo-Pin'],
+        ],
+      },
+      fr: {
+        alt: 'Modèle 3D des lunettes intelligentes Sesli Yoldaş Titane + TR90',
+        eyebrow: 'MODÈLE PHARE DE SÉRIE',
+        title: 'YOLDAŞ Titane + TR90',
+        desc: 'Face avant usinée CNC en titane brossé Grade 5 et branches TR90 ultra-fines 100 % transparentes aux ondes RF. 4G eSIM sans téléphone, GPS, caméra 12 MP et protection IP65 réunis.',
+        specs: [
+          ['Matériau', 'Titane Grade 5 + TR90'],
+          ['Poids cible', '48 – 53 grammes'],
+          ['Connectivité', '4G eSIM + Wi-Fi 6 + GPS'],
+          ['Étanchéité', 'IP65 + Pogo-Pin magnétique'],
+        ],
+      },
+      ja: {
+        alt: 'Sesli Yoldaş チタン + TR90 スマートグラス 3D モデル',
+        eyebrow: '量産フラッグシップ',
+        title: 'YOLDAŞ チタン + TR90',
+        desc: 'CNC 加工のグレード5ブラッシュドチタン製フロントと、電波透過率 100% の超薄型 TR90 テンプル。スマホ不要の 4G eSIM、内蔵 GPS、1200 万画素カメラ、IP65 防雨性能を一体化。',
+        specs: [
+          ['フレーム素材', 'グレード5チタン + TR90'],
+          ['目標重量', '48 – 53 g'],
+          ['通信機能', '4G eSIM + Wi-Fi 6 + GPS'],
+          ['防雨性能', 'IP65 + マグネット充電'],
+        ],
+      },
     },
     demo: {
       src: 'models/yoldas_demo_siyah.glb',
-      alt: 'Sesli Yoldaş Demo Siyah MJF PA12 Prototip 3D Modeli',
-      eyebrow: 'ÇALIŞAN DEMO PROTOTİPİ',
-      title: 'YOLDAŞ Demo Siyah (MJF PA12)',
-      desc: 'Endüstriyel MJF PA12 naylon gövde, 4 çekirdekli işlemci, dıştan erişimli Nano-SIM + dahili GPS, çift gürültü engelleyici MEMS mikrofon ve 7 katmanlı yağmur koruması.',
       orbit: '-28deg 78deg auto',
-      specs: [
-        ['Gövde Malzemesi', 'MJF PA12 Naylon (Mat Siyah)'],
-        ['Optik & Sensör', '12 MP AF + 2x ToF + 2x IP67 US'],
-        ['Bağlantı', '4G Nano-SIM + Wi-Fi 6 + GPS'],
-        ['Su Koruması', 'IP54/IP65 + Konformal Kaplama'],
-      ],
+      tr: {
+        alt: 'Sesli Yoldaş Demo Siyah MJF PA12 Prototip 3D Modeli',
+        eyebrow: 'ÇALIŞAN DEMO PROTOTİPİ',
+        title: 'YOLDAŞ Demo Siyah (MJF PA12)',
+        desc: 'Endüstriyel MJF PA12 naylon gövde, 4 çekirdekli işlemci, dıştan erişimli Nano-SIM + dahili GPS, çift gürültü engelleyici MEMS mikrofon ve 7 katmanlı yağmur koruması.',
+        specs: [
+          ['Gövde Malzemesi', 'MJF PA12 Naylon (Mat Siyah)'],
+          ['Optik & Sensör', '12 MP AF + 2x ToF + 2x IP67 US'],
+          ['Bağlantı', '4G Nano-SIM + Wi-Fi 6 + GPS'],
+          ['Su Koruması', 'IP54/IP65 + Konformal Kaplama'],
+        ],
+      },
+      en: {
+        alt: 'Sesli Yoldaş Demo Black MJF PA12 Prototype 3D Model',
+        eyebrow: 'WORKING DEMO PROTOTYPE',
+        title: 'YOLDAŞ Demo Black (MJF PA12)',
+        desc: 'Industrial MJF PA12 nylon chassis, quad-core processor, accessible Nano-SIM + built-in GPS, dual noise-canceling MEMS microphones, and 7-layer rain protection.',
+        specs: [
+          ['Frame Material', 'MJF PA12 Nylon (Matte Black)'],
+          ['Optics & Sensors', '12 MP AF + 2x ToF + 2x IP67 US'],
+          ['Connectivity', '4G Nano-SIM + Wi-Fi 6 + GPS'],
+          ['Water Protection', 'IP54/IP65 + Conformal Coating'],
+        ],
+      },
+      de: {
+        alt: 'Sesli Yoldaş Demo Schwarz MJF PA12 Prototyp 3D-Modell',
+        eyebrow: 'FUNKTIONIERENDER PROTOTYP',
+        title: 'YOLDAŞ Demo Schwarz (MJF PA12)',
+        desc: 'Industrielles MJF-PA12-Nylongehäuse, Quad-Core-Prozessor, leicht zugängliche Nano-SIM + GPS, duale MEMS-Mikrofone mit Geräuschunterdrückung und 7-lagiger Regenschutz.',
+        specs: [
+          ['Gehäuse', 'MJF PA12 Nylon (Mattschwarz)'],
+          ['Optik & Sensor', '12 MP AF + 2× ToF + 2× IP67 US'],
+          ['Konnektivität', '4G Nano-SIM + Wi-Fi 6 + GPS'],
+          ['Wasserschutz', 'IP54/IP65 + Schutzlackierung'],
+        ],
+      },
+      fr: {
+        alt: 'Modèle 3D prototype Sesli Yoldaş Démo Noir MJF PA12',
+        eyebrow: 'PROTOTYPE DE DÉMONSTRATION',
+        title: 'YOLDAŞ Démo Noir (MJF PA12)',
+        desc: 'Châssis industriel en nylon MJF PA12, processeur quad-core, Nano-SIM accessible + GPS intégré, doubles microphones MEMS antibruit et protection pluie à 7 couches.',
+        specs: [
+          ['Matériau', 'Nylon MJF PA12 (Noir mat)'],
+          ['Optique & Capteurs', '12 MP AF + 2× ToF + 2× IP67 US'],
+          ['Connectivité', '4G Nano-SIM + Wi-Fi 6 + GPS'],
+          ['Étanchéité', 'IP54/IP65 + Vernis tropical'],
+        ],
+      },
+      ja: {
+        alt: 'Sesli Yoldaş デモブラック MJF PA12 試作機 3D モデル',
+        eyebrow: '動作デモ試作機',
+        title: 'YOLDAŞ デモブラック (MJF PA12)',
+        desc: '工業用 MJF PA12 ナイロン筐体、クアッドコアプロセッサ、Nano-SIM + 内蔵 GPS、デュアルノイズ低減 MEMS マイク、7層防雨構造を搭載。',
+        specs: [
+          ['筐体素材', 'MJF PA12 ナイロン (マット黒)'],
+          ['光学 & センサー', '12 MP AF + ToF×2 + IP67×2'],
+          ['通信機能', '4G Nano-SIM + Wi-Fi 6 + GPS'],
+          ['防雨性能', 'IP54/IP65 + 防湿コーティング'],
+        ],
+      },
     },
     dock: {
       src: 'models/yoldas_sarj_istasyonu.glb',
-      alt: 'Sesli Yoldaş Manyetik 4-Pin Masaüstü Şarj İstasyonu 3D Modeli',
-      eyebrow: 'DOKUNSAL MASAÜSTÜ ŞARJ DOCK',
-      title: 'YOLDAŞ Manyetik Şarj İstasyonu',
-      desc: 'Görme engelli kullanıcılar için özel dokunsal hizalama kuleleri, neodyum mıknatıslı 4-pin altın yaylı pogo-pin bağlantısı ve kablolu kulaklık dinlenme çanağı.',
       orbit: '32deg 68deg auto',
-      specs: [
-        ['Bağlantı Tipi', '4-Pin Altın Pogo-Pin + Neodyum'],
-        ['Güç Girişi', 'Arka USB-C 5V / Hızlı Şarj'],
-        ['Ergonomi', 'Dokunsal Rehber + Kulaklık Çanağı'],
-        ['Gövde Ölçüsü', '176 × 122 × 49.7 mm'],
-      ],
+      tr: {
+        alt: 'Sesli Yoldaş Manyetik 4-Pin Masaüstü Şarj İstasyonu 3D Modeli',
+        eyebrow: 'DOKUNSAL MASAÜSTÜ ŞARJ DOCK',
+        title: 'YOLDAŞ Manyetik Şarj İstasyonu',
+        desc: 'Görme engelli kullanıcılar için özel dokunsal hizalama kuleleri, neodyum mıknatıslı 4-pin altın yaylı pogo-pin bağlantısı ve kablolu kulaklık dinlenme çanağı.',
+        specs: [
+          ['Bağlantı Tipi', '4-Pin Altın Pogo-Pin + Neodyum'],
+          ['Güç Girişi', 'Arka USB-C 5V / Hızlı Şarj'],
+          ['Ergonomi', 'Dokunsal Rehber + Kulaklık Çanağı'],
+          ['Gövde Ölçüsü', '176 × 122 × 49.7 mm'],
+        ],
+      },
+      en: {
+        alt: 'Sesli Yoldaş Magnetic 4-Pin Desktop Charging Dock 3D Model',
+        eyebrow: 'TACTILE DESKTOP CHARGING DOCK',
+        title: 'YOLDAŞ Magnetic Charging Dock',
+        desc: 'Custom tactile alignment towers designed for blind users, neodymium-guided 4-pin gold spring pogo-pin contacts, and an integrated wired-earpiece resting tray.',
+        specs: [
+          ['Connector Type', '4-Pin Gold Pogo-Pin + Neodymium'],
+          ['Power Input', 'Rear USB-C 5V / Fast Charge'],
+          ['Ergonomics', 'Tactile Guide + Earpiece Tray'],
+          ['Dimensions', '176 × 122 × 49.7 mm'],
+        ],
+      },
+      de: {
+        alt: 'Sesli Yoldaş magnetische 4-Pin-Ladestation 3D-Modell',
+        eyebrow: 'TAKTILES TISCH-LADEDOCK',
+        title: 'YOLDAŞ Magnetische Ladestation',
+        desc: 'Spezielle taktile Führungstürme für blinde Nutzer, neodymgeführte 4-Pin-Gold-Pogo-Pins und eine integrierte Ablageschale für den Ohrhörer.',
+        specs: [
+          ['Anschluss', '4-Pin Gold-Pogo-Pin + Neodym'],
+          ['Stromversorgung', 'USB-C 5V / Schnellladen (hinten)'],
+          ['Ergonomie', 'Taktile Führung + Ablageschale'],
+          ['Abmessungen', '176 × 122 × 49,7 mm'],
+        ],
+      },
+      fr: {
+        alt: 'Modèle 3D station de charge magnétique 4 broches Sesli Yoldaş',
+        eyebrow: 'DOCK DE CHARGE TACTILE',
+        title: 'Station de charge magnétique YOLDAŞ',
+        desc: 'Guides tactiles dédiés aux utilisateurs aveugles, contacts pogo-pin or 4 broches guidés par aimants néodyme et coupelle dédiée pour l’écouteur.',
+        specs: [
+          ['Connecteur', 'Pogo-Pin or 4 broches + Néodyme'],
+          ['Alimentation', 'USB-C 5V arrière / Charge rapide'],
+          ['Ergonomie', 'Guide tactile + Repose-écouteur'],
+          ['Dimensions', '176 × 122 × 49,7 mm'],
+        ],
+      },
+      ja: {
+        alt: 'Sesli Yoldaş マグネット式 4ピン充電ドック 3D モデル',
+        eyebrow: '触覚ガイド付き充電ドック',
+        title: 'YOLDAŞ マグネット充電ドック',
+        desc: '視覚障害のある方向けの触覚ガイドタワー、ネオジム磁石誘導の4ピン金メッキポゴピン、有線イヤホン用のトレイを備えた卓上ドック。',
+        specs: [
+          ['接続端子', '4ピン金メッキポゴピン + ネオジム'],
+          ['電源入力', '背面 USB-C 5V / 急速充電'],
+          ['設計', '触覚ガイド + イヤホントレイ'],
+          ['サイズ', '176 × 122 × 49.7 mm'],
+        ],
+      },
     },
     head: {
       src: 'models/yoldas_insan_yuzunde.glb',
-      alt: 'Sesli Yoldaş Gözlüğünün İnsan Yüzündeki Gerçek Antropometrik Duruşu 3D Modeli',
-      eyebrow: 'GERÇEK ANTROPOMETRİK DURUŞ',
-      title: 'İnsan Yüzünde YOLDAŞ',
-      desc: 'Gerçek 3D taranmış yetişkin başı üzerinde Titanyum + TR90 gözlüğün burun köprüsü oturuşu, kulak üstü ergonomisi, sağ kemik iletimi ve sol kulaklık yerleşimi.',
       orbit: '-24deg 80deg auto',
-      specs: [
-        ['Yüz Uyumu', '66 mm IPD Yetişkin Oranı'],
-        ['Ağırlık Dengesi', '50/50 Sol-Sağ Sap Dağılımı'],
-        ['Kulak Arkası', '3.4 mm Ultra-İnce Kavis'],
-        ['Görünüm', '%100 Gizli Optik & Sensörler'],
-      ],
+      tr: {
+        alt: 'Sesli Yoldaş Gözlüğünün İnsan Yüzündeki Gerçek Antropometrik Duruşu 3D Modeli',
+        eyebrow: 'GERÇEK ANTROPOMETRİK DURUŞ',
+        title: 'İnsan Yüzünde YOLDAŞ',
+        desc: 'Gerçek 3D taranmış yetişkin başı üzerinde Titanyum + TR90 gözlüğün burun köprüsü oturuşu, kulak üstü ergonomisi, sağ kemik iletimi ve sol kulaklık yerleşimi.',
+        specs: [
+          ['Yüz Uyumu', '66 mm IPD Yetişkin Oranı'],
+          ['Ağırlık Dengesi', '50/50 Sol-Sağ Sap Dağılımı'],
+          ['Kulak Arkası', '3.4 mm Ultra-İnce Kavis'],
+          ['Görünüm', '%100 Gizli Optik & Sensörler'],
+        ],
+      },
+      en: {
+        alt: 'Sesli Yoldaş Smart Glasses True Anthropometric Fit on Human Head 3D Model',
+        eyebrow: 'TRUE ANTHROPOMETRIC FIT',
+        title: 'YOLDAŞ on a Human Face',
+        desc: 'Real 3D-scanned adult head showcasing the Titanium + TR90 nose-bridge fit, over-ear temple ergonomics, right bone-conduction unit, and left earpiece placement.',
+        specs: [
+          ['Face Fit', '66 mm IPD Adult Proportion'],
+          ['Weight Balance', '50/50 Left-Right Distribution'],
+          ['Ear Curve', '3.4 mm Ultra-Slim Profile'],
+          ['Appearance', '100% Hidden Optics & Sensors'],
+        ],
+      },
+      de: {
+        alt: 'Sesli Yoldaş Smartbrille echter anthropometrischer Sitz auf 3D-Kopfmodell',
+        eyebrow: 'ECHTER ANTHROPOMETRISCHER SITZ',
+        title: 'YOLDAŞ im Gesicht',
+        desc: 'Echter 3D-Scan eines Erwachsenenkopfes zeigt Nasenbrückensitz, Bügelergonomie, den rechten Knochenschall-Wandler und den linken Ohrhörer.',
+        specs: [
+          ['Passform', '66 mm IPD Erwachsenenmaß'],
+          ['Balance', '50/50 Links-Rechts-Verteilung'],
+          ['Ohrbügel', '3,4 mm ultraschlanke Biegung'],
+          ['Optik', '100 % verdeckte Sensoren'],
+        ],
+      },
+      fr: {
+        alt: 'Rendu 3D anthropométrique réel des lunettes Sesli Yoldaş sur visage humain',
+        eyebrow: 'ERGONOMIE ANTHROPOMÉTRIQUE RÉELLE',
+        title: 'YOLDAŞ sur un visage',
+        desc: 'Tête adulte scannée en 3D illustrant le maintien sur le nez, l’ergonomie des branches Titane + TR90, la conduction osseuse à droite et l’écouteur à gauche.',
+        specs: [
+          ['Morphologie', 'Écart pupillaire adulte 66 mm'],
+          ['Équilibre', 'Répartition 50/50 gauche-droite'],
+          ['Courbe oreille', 'Profil ultra-fin 3,4 mm'],
+          ['Esthétique', 'Capteurs & optiques invisibles'],
+        ],
+      },
+      ja: {
+        alt: 'Sesli Yoldaş スマートグラス実測 3D 頭部装着モデル',
+        eyebrow: '実測人間工学フィッティング',
+        title: '装着イメージ (YOLDAŞ)',
+        desc: '成人頭部の実測 3D スキャン上で、チタン + TR90 のノーズブリッジ適合性、耳掛けカーブ、右側の骨伝導ユニット、左側のイヤホン配置を確認できます。',
+        specs: [
+          ['サイズ適合', '成人 IPD 66 mm 基準'],
+          ['重量バランス', '左右 50/50 均等配分'],
+          ['耳掛け部', '3.4 mm 超薄型カーブ'],
+          ['デザイン', '光学・センサーを完全内蔵'],
+        ],
+      },
     },
   };
+
+  let activeModelKey = 'titanyum';
+  let rotating = true;
+
+  const renderModelInfo = (updateSrc) => {
+    const m = MODELS[activeModelKey];
+    if (!m) return;
+    const loc = m[currentLang] || m.tr;
+    if (updateSrc) {
+      if (loadingBar) loadingBar.style.display = 'block';
+      if (loadingFill) loadingFill.style.width = '18%';
+      viewer.src = m.src;
+      viewer.cameraOrbit = m.orbit;
+    }
+    viewer.setAttribute('alt', loc.alt);
+    document.getElementById('modelEyebrow').textContent = loc.eyebrow;
+    document.getElementById('modelTitle').textContent = loc.title;
+    document.getElementById('modelDesc').textContent = loc.desc;
+    document.getElementById('specsGrid').innerHTML = loc.specs
+      .map(([k, v]) => `<div class="spec-box"><span class="spec-k">${k}</span><span class="spec-v">${v}</span></div>`)
+      .join('');
+    if (toggleRotateBtn) {
+      toggleRotateBtn.textContent = rotating ? t('rotate_pause') : t('rotate_auto');
+    }
+  };
+
+  window.__refresh3DLang = () => renderModelInfo(false);
 
   viewer.addEventListener('progress', (ev) => {
     const pct = Math.round((ev.detail.totalProgress || 0) * 100);
@@ -1356,25 +2512,16 @@ function setup3DShowcase() {
 
   document.querySelectorAll('.model-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const m = MODELS[btn.dataset.model];
-      if (!m) return;
+      const key = btn.dataset.model;
+      if (!MODELS[key]) return;
+      activeModelKey = key;
       document.querySelectorAll('.model-tab').forEach((b) => {
         b.classList.remove('active');
         b.setAttribute('aria-selected', 'false');
       });
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
-      if (loadingBar) loadingBar.style.display = 'block';
-      if (loadingFill) loadingFill.style.width = '18%';
-      viewer.src = m.src;
-      viewer.setAttribute('alt', m.alt);
-      viewer.cameraOrbit = m.orbit;
-      document.getElementById('modelEyebrow').textContent = m.eyebrow;
-      document.getElementById('modelTitle').textContent = m.title;
-      document.getElementById('modelDesc').textContent = m.desc;
-      document.getElementById('specsGrid').innerHTML = m.specs
-        .map(([k, v]) => `<div class="spec-box"><span class="spec-k">${k}</span><span class="spec-v">${v}</span></div>`)
-        .join('');
+      renderModelInfo(true);
     });
   });
 
@@ -1386,16 +2533,15 @@ function setup3DShowcase() {
     });
   });
 
-  let rotating = true;
   if (toggleRotateBtn) {
     toggleRotateBtn.addEventListener('click', () => {
       rotating = !rotating;
       if (rotating) {
         viewer.setAttribute('auto-rotate', '');
-        toggleRotateBtn.textContent = 'Dönüşü Durdur';
+        toggleRotateBtn.textContent = t('rotate_pause');
       } else {
         viewer.removeAttribute('auto-rotate');
-        toggleRotateBtn.textContent = 'Otomatik Döndür';
+        toggleRotateBtn.textContent = t('rotate_auto');
       }
     });
   }
@@ -1453,9 +2599,9 @@ function setupCopy() {
       const val = btn.getAttribute('data-copy');
       try {
         await navigator.clipboard.writeText(val);
-        showToast(`Kopyalandı: ${val}`);
+        showToast(`${t('toast_copied')}${val}`);
       } catch {
-        showToast(`İletişim: ${val}`);
+        showToast(`${t('toast_contact')}${val}`);
       }
     });
   });
@@ -1463,21 +2609,93 @@ function setupCopy() {
 
 const LEGAL_DOCS = {
   gizlilik: {
-    title: 'Gizlilik Politikası',
-    html: '<p><strong>Son Güncelleme:</strong> Aralık 2026</p><p>Sesli Yoldaş olarak ziyaretçilerimizin ve kullanıcılarımızın mahremiyetine en üst düzeyde önem veriyoruz.</p><h4>1. Veri Güvenliği</h4><p>Resmî iletişim kanallarımızdan paylaştığınız bilgiler yalnızca talebinize yanıt vermek amacıyla kullanılır.</p><h4>2. Çerez ve İzleme</h4><p>Sitemiz reklam amaçlı üçüncü taraf izleyici barındırmaz.</p>'
+    tr: {
+      title: 'Gizlilik Politikası',
+      html: '<p><strong>Son Güncelleme:</strong> Aralık 2026</p><p>Sesli Yoldaş olarak ziyaretçilerimizin ve kullanıcılarımızın mahremiyetine en üst düzeyde önem veriyoruz.</p><h4>1. Veri Güvenliği</h4><p>Resmî iletişim kanallarımızdan paylaştığınız bilgiler yalnızca talebinize yanıt vermek amacıyla kullanılır.</p><h4>2. Çerez ve İzleme</h4><p>Sitemiz reklam amaçlı üçüncü taraf izleyici barındırmaz.</p>',
+    },
+    en: {
+      title: 'Privacy Policy',
+      html: '<p><strong>Last Updated:</strong> December 2026</p><p>At Sesli Yoldaş, protecting the privacy of our visitors and users is our highest priority.</p><h4>1. Data Security</h4><p>Any information you share through our official contact channels is used solely to respond to your inquiry.</p><h4>2. Cookies &amp; Tracking</h4><p>This website does not use third-party advertising trackers. Only your preferred display language is saved locally.</p>',
+    },
+    de: {
+      title: 'Datenschutzrichtlinie',
+      html: '<p><strong>Zuletzt aktualisiert:</strong> Dezember 2026</p><p>Bei Sesli Yoldaş hat der Schutz Ihrer Privatsphäre höchste Priorität.</p><h4>1. Datensicherheit</h4><p>Über unsere offiziellen Kontaktkanäle geteilte Angaben werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet.</p><h4>2. Cookies &amp; Tracking</h4><p>Diese Website setzt keine Werbe-Tracker Dritter ein. Lediglich Ihre Sprachauswahl wird lokal gespeichert.</p>',
+    },
+    fr: {
+      title: 'Politique de confidentialité',
+      html: '<p><strong>Dernière mise à jour :</strong> Décembre 2026</p><p>Chez Sesli Yoldaş, la protection de la vie privée de nos visiteurs est notre priorité absolue.</p><h4>1. Sécurité des données</h4><p>Les informations transmises via nos canaux officiels servent uniquement à répondre à votre demande.</p><h4>2. Cookies et suivi</h4><p>Ce site n’utilise aucun traceur publicitaire tiers. Seule votre préférence de langue est enregistrée localement.</p>',
+    },
+    ja: {
+      title: 'プライバシーポリシー',
+      html: '<p><strong>最終更新日:</strong> 2026年12月</p><p>Sesli Yoldaş では、訪問者およびユーザーの皆さまのプライバシー保護を最優先としています。</p><h4>1. 情報セキュリティ</h4><p>公式連絡窓口からお寄せいただいた情報は、お問い合わせへの回答のみに使用いたします。</p><h4>2. Cookie とトラッキング</h4><p>当サイトでは広告目的の第三者トラッカーを使用していません。表示言語の設定のみブラウザ内にローカル保存されます。</p>',
+    },
   },
   kvkk: {
-    title: 'KVKK Aydınlatma Metni',
-    html: '<p>6698 sayılı KVKK uyarınca paylaştığınız iletişim bilgileri yalnızca satın alma, pilot kullanım ve yatırımcı görüşmelerini yürütmek amacıyla işlenir; üçüncü taraflarla ticari amaçla paylaşılmaz. Başvurular için <strong>yoldas.akilligozluk@gmail.com</strong> adresine ulaşabilirsiniz.</p>'
+    tr: {
+      title: 'KVKK Aydınlatma Metni',
+      html: '<p>6698 sayılı KVKK uyarınca paylaştığınız iletişim bilgileri yalnızca satın alma, pilot kullanım ve yatırımcı görüşmelerini yürütmek amacıyla işlenir; üçüncü taraflarla ticari amaçla paylaşılmaz. Başvurular için <strong>yoldas.akilligozluk@gmail.com</strong> adresine ulaşabilirsiniz.</p>',
+    },
+    en: {
+      title: 'Data Protection Notice (KVKK)',
+      html: '<p>Under Law No. 6698 (KVKK), contact details you share are processed exclusively to coordinate purchasing, pilot programs, and investor meetings, and are never sold or shared for commercial marketing. For inquiries, contact <strong>yoldas.akilligozluk@gmail.com</strong>.</p>',
+    },
+    de: {
+      title: 'Datenschutzhinweis (KVKK)',
+      html: '<p>Gemäß dem türkischen Datenschutzgesetz Nr. 6698 (KVKK) werden Ihre Kontaktdaten ausschließlich für Kauf-, Pilot- und Investitionsanfragen verarbeitet und nicht zu Werbezwecken an Dritte weitergegeben. Kontakt: <strong>yoldas.akilligozluk@gmail.com</strong>.</p>',
+    },
+    fr: {
+      title: 'Protection des données (KVKK)',
+      html: '<p>Conformément à la loi n° 6698 (KVKK), vos coordonnées sont traitées exclusivement pour les achats, projets pilotes et échanges investisseurs, et ne sont jamais partagées à des fins commerciales. Contact : <strong>yoldas.akilligozluk@gmail.com</strong>.</p>',
+    },
+    ja: {
+      title: '個人情報保護方針 (KVKK)',
+      html: '<p>トルコ個人情報保護法（第6698号 KVKK）に基づき、お預かりした連絡先はご購入・実証実験・投資のご相談のみに使用し、第三者への営利目的での共有は一切行いません。お問い合わせ: <strong>yoldas.akilligozluk@gmail.com</strong></p>',
+    },
   },
   erisilebilirlik: {
-    title: 'Erişilebilirlik Beyanı (WCAG 2.1 AA)',
-    html: '<p>Sesli Yoldaş web platformu tam klavye gezintisi, ekran okuyucu ARIA etiketleri, stüdyo kalitesinde doğal Türkçe sesli tanıtım, Yüksek Kontrast (WCAG AAA) ve gerçek ölçeklenen Büyük Yazı (A+) araçlarıyla geliştirilmiştir.</p>'
+    tr: {
+      title: 'Erişilebilirlik Beyanı (WCAG 2.1 AA)',
+      html: '<p>Sesli Yoldaş web platformu tam klavye gezintisi, ekran okuyucu ARIA etiketleri, stüdyo kalitesinde doğal çok dilli (TR/EN/DE/FR/JA) Gemini sesli tanıtım, Yüksek Kontrast (WCAG AAA) ve gerçek ölçeklenen Büyük Yazı (A+) araçlarıyla geliştirilmiştir.</p>',
+    },
+    en: {
+      title: 'Accessibility Statement (WCAG 2.1 AA)',
+      html: '<p>The Sesli Yoldaş web platform is engineered with full keyboard navigation, screen-reader ARIA labels, studio-quality natural multilingual (TR/EN/DE/FR/JA) Gemini narration, High Contrast (WCAG AAA) mode, and true scalable Large Text (A+) controls.</p>',
+    },
+    de: {
+      title: 'Erklärung zur Barrierefreiheit (WCAG 2.1 AA)',
+      html: '<p>Die Sesli-Yoldaş-Webplattform bietet vollständige Tastatursteuerung, ARIA-Screenreader-Labels, natürliche mehrsprachige Gemini-Sprachvorstellung (TR/EN/DE/FR/JA), hohen Kontrast (WCAG AAA) und echte skalierbare Großschrift (A+).</p>',
+    },
+    fr: {
+      title: 'Déclaration d’accessibilité (WCAG 2.1 AA)',
+      html: '<p>La plateforme Sesli Yoldaş propose une navigation complète au clavier, des balises ARIA pour lecteurs d’écran, une narration naturelle multilingue Gemini (TR/EN/DE/FR/JA), un mode contraste élevé (WCAG AAA) et une vraie mise à l’échelle du texte (A+).</p>',
+    },
+    ja: {
+      title: 'アクセシビリティ声明 (WCAG 2.1 AA)',
+      html: '<p>Sesli Yoldaş ウェブサイトは、完全キーボード操作、スクリーンリーダー対応 ARIA ラベル、多言語（TR/EN/DE/FR/JA）の自然な Gemini 音声紹介、ハイコントラスト (WCAG AAA)、拡大文字 (A+) を備えています。</p>',
+    },
   },
   kullanim: {
-    title: 'Kullanım Koşulları',
-    html: '<p>Bu web sitesindeki Sesli Yoldaş logosu, 3D donanım modelleri, ses kayıtları ve teknik içerikler projenin resmî tanıtımı amacıyla sunulmaktadır; izinsiz ticari çoğaltılamaz.</p>'
-  }
+    tr: {
+      title: 'Kullanım Koşulları',
+      html: '<p>Bu web sitesindeki Sesli Yoldaş logosu, 3D donanım modelleri, ses kayıtları ve teknik içerikler projenin resmî tanıtımı amacıyla sunulmaktadır; izinsiz ticari çoğaltılamaz.</p>',
+    },
+    en: {
+      title: 'Terms of Use',
+      html: '<p>The Sesli Yoldaş logo, 3D hardware models, voice recordings, and technical materials on this website are provided for official project presentation and may not be commercially reproduced without permission.</p>',
+    },
+    de: {
+      title: 'Nutzungsbedingungen',
+      html: '<p>Das Sesli-Yoldaş-Logo, die 3D-Hardwaremodelle, Audioaufnahmen und technischen Inhalte dienen der offiziellen Projektvorstellung und dürfen ohne Genehmigung nicht kommerziell vervielfältigt werden.</p>',
+    },
+    fr: {
+      title: 'Conditions d’utilisation',
+      html: '<p>Le logo Sesli Yoldaş, les modèles 3D, les enregistrements audio et les contenus techniques présentés sur ce site sont destinés à la présentation officielle du projet et ne peuvent être reproduits commercialement sans autorisation.</p>',
+    },
+    ja: {
+      title: '利用規約',
+      html: '<p>当サイトに掲載されている Sesli Yoldaş のロゴ、3D ハードウェアモデル、音声データおよび技術資料は公式紹介を目的としており、無断での商用複製を禁じます。</p>',
+    },
+  },
 };
 
 function setupLegalModal() {
@@ -1487,14 +2705,26 @@ function setupLegalModal() {
   const closeBtn = document.getElementById('legalModalClose');
   if (!modal || !titleEl || !bodyEl) return;
   let lastTrigger = null;
+  let activeLegalKey = null;
+
+  const renderLegal = () => {
+    if (!activeLegalKey || !LEGAL_DOCS[activeLegalKey]) return;
+    const doc = LEGAL_DOCS[activeLegalKey][currentLang] || LEGAL_DOCS[activeLegalKey].tr;
+    titleEl.textContent = doc.title;
+    bodyEl.innerHTML = doc.html;
+  };
+
+  window.__refreshLegalLang = () => {
+    if (modal.classList.contains('open')) renderLegal();
+  };
 
   document.querySelectorAll('[data-legal]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const doc = LEGAL_DOCS[btn.getAttribute('data-legal')];
-      if (!doc) return;
+      const key = btn.getAttribute('data-legal');
+      if (!LEGAL_DOCS[key]) return;
+      activeLegalKey = key;
       lastTrigger = btn;
-      titleEl.textContent = doc.title;
-      bodyEl.innerHTML = doc.html;
+      renderLegal();
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       if (closeBtn) closeBtn.focus();
@@ -1504,6 +2734,7 @@ function setupLegalModal() {
   const closeLegal = () => {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
+    activeLegalKey = null;
     if (lastTrigger) lastTrigger.focus();
   };
   if (closeBtn) closeBtn.addEventListener('click', closeLegal);
@@ -1511,6 +2742,87 @@ function setupLegalModal() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeLegal();
   });
+}
+
+/* 7. Tam Çok Dilli (TR / EN / DE / FR / JA) Dil Motoru */
+function applyLanguage(lang, opts = {}) {
+  const next = SUPPORTED_LANGS.includes(lang) ? lang : 'tr';
+  currentLang = next;
+  document.documentElement.lang = next;
+  document.title = t('page_title');
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', t('meta_desc'));
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', t('og_title'));
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute('content', t('og_desc'));
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) ogLocale.setAttribute('content', t('og_locale'));
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.getAttribute('data-i18n-html'));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
+  });
+  document.querySelectorAll('[data-wa-member]').forEach((el) => {
+    const member = el.getAttribute('data-wa-member');
+    const links = WA_LINKS[member];
+    if (links) el.setAttribute('href', links[next] || links.tr);
+  });
+
+  document.querySelectorAll('.lang-opt').forEach((btn) => {
+    const active = btn.getAttribute('data-lang') === next;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  if (typeof window.__refresh3DLang === 'function') window.__refresh3DLang();
+  if (typeof window.__refreshAudioLang === 'function') window.__refreshAudioLang(true);
+  if (typeof window.__refreshLegalLang === 'function') window.__refreshLegalLang();
+
+  try {
+    localStorage.setItem('yoldas_lang', next);
+  } catch {}
+
+  if (!opts.silent) {
+    showToast(t('toast_lang_switched'));
+  }
+}
+
+function setupLanguage() {
+  document.querySelectorAll('.lang-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-lang');
+      if (target && target !== currentLang) {
+        applyLanguage(target, { silent: false });
+      }
+    });
+  });
+
+  let initial = 'tr';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = (params.get('lang') || '').toLowerCase();
+    if (SUPPORTED_LANGS.includes(qLang)) {
+      initial = qLang;
+    } else {
+      const saved = (localStorage.getItem('yoldas_lang') || '').toLowerCase();
+      if (SUPPORTED_LANGS.includes(saved)) initial = saved;
+    }
+  } catch {}
+
+  applyLanguage(initial, { silent: true });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1523,6 +2835,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupFaqAccordion();
   setupCopy();
   setupLegalModal();
+  setupLanguage();
 });
   </script>
 </body>
