@@ -809,6 +809,7 @@ button { font-family: inherit; }
               <button type="button" class="cam-btn" data-orbit="88deg 82deg 0.24m" data-i18n="cam_logo">YOLDAŞ Logo</button>
               <button type="button" class="cam-btn" data-orbit="0deg 12deg auto" data-i18n="cam_top">Üstten Ergonomi</button>
               <button type="button" class="cam-btn" data-orbit="25deg 162deg auto" data-i18n="cam_bottom">Alttan Pogo-Pin</button>
+              <button type="button" class="cam-btn" id="toggleFoldBtn">Sapları Katla</button>
               <button type="button" class="cam-btn" id="toggleRotateBtn">Dönüşü Durdur</button>
             </div>
           </div>
@@ -1274,6 +1275,8 @@ const I18N = {
     cam_bottom: 'Alttan Pogo-Pin',
     rotate_pause: 'Dönüşü Durdur',
     rotate_auto: 'Otomatik Döndür',
+    fold_close: 'Sapları Katla',
+    fold_open: 'Sapları Aç',
     panel_3d_aria: '3D Model Seçimi ve Teknik Özellikler',
     selector_label: '3D Model Seçin',
     model_tabs_aria: '3D Ürün Modelleri',
@@ -1440,6 +1443,8 @@ const I18N = {
     cam_bottom: 'Bottom Pogo-Pin',
     rotate_pause: 'Pause Rotation',
     rotate_auto: 'Auto Rotate',
+    fold_close: 'Fold Temples',
+    fold_open: 'Unfold Temples',
     panel_3d_aria: '3D Model Selection and Technical Specifications',
     selector_label: 'Choose a 3D Model',
     model_tabs_aria: '3D Product Models',
@@ -1606,6 +1611,8 @@ const I18N = {
     cam_bottom: 'Unten Pogo-Pin',
     rotate_pause: 'Rotation stoppen',
     rotate_auto: 'Auto-Rotation',
+    fold_close: 'Bügel einklappen',
+    fold_open: 'Bügel ausklappen',
     panel_3d_aria: '3D-Modellauswahl und technische Daten',
     selector_label: '3D-Modell wählen',
     model_tabs_aria: '3D-Produktmodelle',
@@ -1772,6 +1779,8 @@ const I18N = {
     cam_bottom: 'Dessous Pogo-Pin',
     rotate_pause: 'Arrêter rotation',
     rotate_auto: 'Rotation auto',
+    fold_close: 'Plier les branches',
+    fold_open: 'Déplier les branches',
     panel_3d_aria: 'Sélection de modèle 3D et caractéristiques',
     selector_label: 'Choisir un modèle 3D',
     model_tabs_aria: 'Modèles 3D du produit',
@@ -1938,6 +1947,8 @@ const I18N = {
     cam_bottom: '底面ポゴピン',
     rotate_pause: '回転を停止',
     rotate_auto: '自動回転',
+    fold_close: 'テンプルを折りたたむ',
+    fold_open: 'テンプルを開く',
     panel_3d_aria: '3D モデル選択と仕様',
     selector_label: '3D モデルを選択',
     model_tabs_aria: '3D 製品モデル',
@@ -2215,6 +2226,7 @@ function setup3DShowcase() {
   const viewer = document.getElementById('yoldasViewer');
   const loadingBar = document.getElementById('loadingBar');
   const loadingFill = document.getElementById('loadingFill');
+  const toggleFoldBtn = document.getElementById('toggleFoldBtn');
   const toggleRotateBtn = document.getElementById('toggleRotateBtn');
   if (!viewer) return;
 
@@ -2223,15 +2235,15 @@ function setup3DShowcase() {
       src: 'models/yoldas_titanyum_tr90.glb',
       orbit: '-28deg 78deg auto',
       tr: {
-        alt: 'Sesli Yoldaş Titanyum + TR90 Akıllı Gözlük 3D Modeli',
-        eyebrow: 'SERİ ÜRETİM AMİRAL GEMİSİ',
-        title: 'YOLDAŞ Titanyum + TR90',
-        desc: 'CNC Grade-5 fırçalanmış titanyum ön iskelet ve %100 RF geçirgen ultra-ince TR90 saplar. Telefonsuz 4G eSIM, dahili GPS, 12 MP kamera ve IP65 yağmur koruması tek parçada.',
+        alt: 'Sesli Yoldaş RW4012 V3 Titanyum + Smoked TR90 Akıllı Gözlük 3D Modeli',
+        eyebrow: 'SERİ ÜRETİM AMİRAL GEMİSİ • RW4012 V3',
+        title: 'YOLDAŞ Titanyum + Smoked TR90',
+        desc: 'CNC Grade-5 fırçalanmış titanyum martı kanadı ön çerçeve, derin siyah UV400 camlar, ikiz köşe optikleri, gizli burun kara buz/zemin sensörü ve katlanabilir 7.8 mm yarı-şeffaf füme TR90 saplar.',
         specs: [
-          ['Gövde Malzemesi', 'Grade-5 Titanyum + TR90'],
-          ['Hedef Ağırlık', '48 – 53 gram'],
+          ['Gövde Malzemesi', 'Grade-5 Titanyum + Smoked TR90'],
+          ['Cam & Optik', 'Siyah UV400 • İkiz Köşe Göz'],
           ['Bağlantı', '4G eSIM + Wi-Fi 6 + GPS'],
-          ['Su Koruması', 'IP65 + Manyetik Pogo-Pin'],
+          ['Su Koruması', 'IP65 + Katlanır Menteşe'],
         ],
       },
       en: {
@@ -2287,15 +2299,15 @@ function setup3DShowcase() {
       src: 'models/yoldas_demo_siyah.glb',
       orbit: '-28deg 78deg auto',
       tr: {
-        alt: 'Sesli Yoldaş Demo Siyah MJF PA12 Prototip 3D Modeli',
-        eyebrow: 'ÇALIŞAN DEMO PROTOTİPİ',
-        title: 'YOLDAŞ Demo Siyah (MJF PA12)',
-        desc: 'Endüstriyel MJF PA12 naylon gövde, 4 çekirdekli işlemci, dıştan erişimli Nano-SIM + dahili GPS, çift gürültü engelleyici MEMS mikrofon ve 7 katmanlı yağmur koruması.',
+        alt: 'Sesli Yoldaş RW4012 V3 Smoked Grafit SLA Prototip 3D Modeli',
+        eyebrow: 'PROTOTİP V3 • RW4012 FORMU',
+        title: 'YOLDAŞ Smoked Grafit (SLA)',
+        desc: 'Yarı-şeffaf füme ABS-Like / Tough SLA reçine gövde, derin siyah UV400 camlar, burun altında gizli kara buz & zemin derinlik sensörü, katlanabilir menteşe ve 136.4 mm geniş konfor açıklığı.',
         specs: [
-          ['Gövde Malzemesi', 'MJF PA12 Naylon (Mat Siyah)'],
-          ['Optik & Sensör', '12 MP AF + 2x ToF + 2x IP67 US'],
+          ['Gövde Malzemesi', 'Smoked Grafit Tough SLA'],
+          ['Optik & Sensör', 'İkiz Köşe + Burun Buz/Zemin'],
           ['Bağlantı', '4G Nano-SIM + Wi-Fi 6 + GPS'],
-          ['Su Koruması', 'IP54/IP65 + Konformal Kaplama'],
+          ['Su Koruması', 'IP65 + 9.4 mm Katlanır Sap'],
         ],
       },
       en: {
@@ -2479,12 +2491,26 @@ function setup3DShowcase() {
 
   let activeModelKey = 'titanyum';
   let rotating = true;
+  let folded = false;
+  const supportsFold = () => activeModelKey === 'titanyum' || activeModelKey === 'demo';
+
+  const syncFoldButton = () => {
+    if (!toggleFoldBtn) return;
+    const canFold = supportsFold();
+    toggleFoldBtn.style.display = canFold ? '' : 'none';
+    toggleFoldBtn.classList.toggle('active', canFold && folded);
+    toggleFoldBtn.setAttribute('aria-pressed', String(canFold && folded));
+    toggleFoldBtn.textContent = folded ? t('fold_open') : t('fold_close');
+  };
 
   const renderModelInfo = (updateSrc) => {
     const m = MODELS[activeModelKey];
     if (!m) return;
     const loc = m[currentLang] || m.tr;
     if (updateSrc) {
+      folded = false;
+      if (typeof viewer.pause === 'function') viewer.pause();
+      viewer.currentTime = 0;
       if (loadingBar) loadingBar.style.display = 'block';
       if (loadingFill) loadingFill.style.width = '18%';
       viewer.src = m.src;
@@ -2497,6 +2523,7 @@ function setup3DShowcase() {
     document.getElementById('specsGrid').innerHTML = loc.specs
       .map(([k, v]) => `<div class="spec-box"><span class="spec-k">${k}</span><span class="spec-v">${v}</span></div>`)
       .join('');
+    syncFoldButton();
     if (toggleRotateBtn) {
       toggleRotateBtn.textContent = rotating ? t('rotate_pause') : t('rotate_auto');
     }
@@ -2509,6 +2536,26 @@ function setup3DShowcase() {
     if (loadingBar) loadingBar.style.display = pct >= 100 ? 'none' : 'block';
     if (loadingFill) loadingFill.style.width = `${pct}%`;
   });
+
+  if (toggleFoldBtn) {
+    toggleFoldBtn.addEventListener('click', () => {
+      if (!supportsFold()) return;
+      const anims = viewer.availableAnimations || [];
+      if (anims.length) viewer.animationName = anims[0];
+      if (!folded) {
+        folded = true;
+        if (viewer.duration && viewer.currentTime >= viewer.duration - 0.05) viewer.currentTime = 0;
+        viewer.timeScale = 1;
+        viewer.play({ repetitions: 1 });
+      } else {
+        folded = false;
+        if (viewer.duration && viewer.currentTime <= 0.05) viewer.currentTime = viewer.duration;
+        viewer.timeScale = -1;
+        viewer.play({ repetitions: 1 });
+      }
+      syncFoldButton();
+    });
+  }
 
   document.querySelectorAll('.model-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
