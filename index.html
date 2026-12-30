@@ -160,8 +160,8 @@ button { font-family: inherit; }
 @keyframes orbDrift2 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-95px,110px) scale(1.15); } }
 @keyframes orbDrift3 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(85px,-85px) scale(1.08); } }
 
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.72s var(--ease), transform 0.72s var(--ease); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+html.js-anim .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.72s var(--ease), transform 0.72s var(--ease); }
+html.js-anim .reveal.visible { opacity: 1; transform: translateY(0); }
 .reveal-delay-1 { transition-delay: 0.08s; }
 .reveal-delay-2 { transition-delay: 0.16s; }
 .reveal-delay-3 { transition-delay: 0.24s; }
@@ -778,7 +778,7 @@ button { font-family: inherit; }
   </div>
 
   <!-- Stüdyo Kalitesinde Doğal Ses Dosyası (TR / EN / DE / FR / JA Gemini 3.8 TTS) -->
-  <audio id="narrationAudio" preload="metadata" src="assets/audio/yoldas-tanitim-gemini.mp3"></audio>
+  <audio id="narrationAudio" preload="none" src="assets/audio/yoldas-tanitim-gemini.mp3"></audio>
 
   <!-- 1. Sade Erişilebilirlik, Doğal Ses ve Dil Çubuğu -->
   <aside class="a11y-ribbon" aria-label="Erişilebilirlik ve Doğal Sesli Anlatım Araçları" data-i18n-aria="a11y_ribbon_aria">
@@ -2377,7 +2377,7 @@ const I18N = {
     xray_s4_t: '前面光学 & ノーズ凍結センサー',
     xray_s4_d: 'ブラック UV400 レンズ、左右対称コーナー光学（左 12 MP カメラ・右 ToF + LED）、ノーズ下 35° 下向き MLX90614 + VL53L5CX モジュール。',
     xray_s5_t: '眉部 Kapton FPC リボン & 全展開',
-    xray_s5_d: '眉ラインに沿ったフレキシブル FPC リボンが左右のテンプルと前面センサーを接続し、全体構造を一望できます。
+    xray_s5_d: '眉ラインに沿ったフレキシブル FPC リボンが左右のテンプルと前面センサーを接続し、全体構造を一望できます。',
     modal_default_title: 'ご案内',
     modal_close: '閉じる',
   },
@@ -2551,6 +2551,7 @@ function setupScrollEffects() {
 
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-anim');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -2560,6 +2561,25 @@ function setupScrollEffects() {
       });
     }, { threshold: 0.12 });
     reveals.forEach((el) => io.observe(el));
+
+    const autoViewers = [
+      document.getElementById('heroSpinViewer'),
+      document.getElementById('yoldasViewer'),
+    ].filter(Boolean);
+    if (autoViewers.length) {
+      const vo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const v = entry.target;
+          if (v.dataset.userPaused === '1') return;
+          if (entry.isIntersecting) {
+            v.setAttribute('auto-rotate', '');
+          } else {
+            v.removeAttribute('auto-rotate');
+          }
+        });
+      }, { threshold: 0.05 });
+      autoViewers.forEach((v) => vo.observe(v));
+    }
   } else {
     reveals.forEach((el) => el.classList.add('visible'));
   }
@@ -2977,9 +2997,11 @@ function setup3DShowcase() {
     toggleRotateBtn.addEventListener('click', () => {
       rotating = !rotating;
       if (rotating) {
+        viewer.dataset.userPaused = '0';
         viewer.setAttribute('auto-rotate', '');
         toggleRotateBtn.textContent = t('rotate_pause');
       } else {
+        viewer.dataset.userPaused = '1';
         viewer.removeAttribute('auto-rotate');
         toggleRotateBtn.textContent = t('rotate_auto');
       }
@@ -3062,6 +3084,7 @@ function setupExplodedScroll() {
 
   if (slider) {
     slider.addEventListener('input', () => {
+      if (typeof viewer.dismissPoster === 'function') viewer.dismissPoster();
       manualLock = true;
       manualLockScrollY = window.scrollY;
       applyProgress(parseFloat(slider.value) / 100, { fromSlider: true });
@@ -3070,6 +3093,7 @@ function setupExplodedScroll() {
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
+      if (typeof viewer.dismissPoster === 'function') viewer.dismissPoster();
       manualLock = true;
       manualLockScrollY = window.scrollY;
       const next = progress >= 0.5 ? 0 : 1;
@@ -3079,6 +3103,7 @@ function setupExplodedScroll() {
 
   stepCards.forEach((card) => {
     const activate = () => {
+      if (typeof viewer.dismissPoster === 'function') viewer.dismissPoster();
       manualLock = true;
       manualLockScrollY = window.scrollY;
       applyProgress(parseFloat(card.dataset.progress || '0'), { forceOrbit: true });
