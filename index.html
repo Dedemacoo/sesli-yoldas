@@ -79,10 +79,22 @@ body.high-contrast .cam-btn.active,
 body.high-contrast .ar-btn,
 body.high-contrast .filter-pill.active,
 body.high-contrast .btn-amber,
-body.high-contrast .lang-opt.active {
+body.high-contrast .lang-opt.active,
+body.high-contrast #xrayPctBadge {
   background: #ffea00 !important;
   color: #000000 !important;
   border-color: #ffea00 !important;
+}
+body.high-contrast .launch-notice {
+  background: #000000 !important;
+  border: 2px solid #ffea00 !important;
+  color: #ffea00 !important;
+  box-shadow: none !important;
+}
+body.high-contrast .xray-step.active {
+  background: #111111 !important;
+  border: 2px solid #ffea00 !important;
+  box-shadow: none !important;
 }
 
 html { scroll-behavior: smooth; font-size: 16px; }
@@ -608,6 +620,150 @@ button { font-family: inherit; }
   .hero-3d-stage { height: 290px; }
 }
 
+.launch-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+  background: rgba(245, 139, 22, 0.14);
+  border: 1px solid rgba(245, 139, 22, 0.48);
+  color: var(--amber-light);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(245, 139, 22, 0.16);
+}
+.launch-notice-center {
+  display: flex;
+  justify-content: center;
+  margin: -18px auto 34px;
+  max-width: fit-content;
+}
+
+.xray-layout {
+  display: grid;
+  grid-template-columns: 1.24fr 0.96fr;
+  gap: 28px;
+  align-items: start;
+}
+.xray-sticky {
+  position: sticky;
+  top: 96px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 42%, rgba(28, 63, 130, 0.48) 0%, rgba(6, 15, 36, 0.78) 65%, rgba(3, 8, 22, 0.92) 100%);
+}
+.xray-stage-top {
+  position: relative;
+}
+.xray-sticky model-viewer {
+  width: 100%;
+  height: 470px;
+  --poster-color: transparent;
+  background: transparent;
+  outline: none;
+}
+.xray-pct-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 6;
+  background: linear-gradient(135deg, var(--amber) 0%, #ff9f2d 100%);
+  color: #02153a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-glow);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.xray-controls {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(3, 8, 22, 0.74);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.xray-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.xray-slider-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.xray-slider {
+  flex: 1;
+  min-width: 140px;
+  accent-color: var(--amber);
+  height: 6px;
+  cursor: pointer;
+}
+.xray-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.xray-step {
+  cursor: pointer;
+  padding: 24px;
+  min-height: 215px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.xray-step-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.xray-step h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.xray-step p {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+.xray-step.active {
+  border-color: var(--amber);
+  background: rgba(245, 139, 22, 0.11);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(245, 139, 22, 0.42), 0 0 32px rgba(245, 139, 22, 0.18);
+}
+.xray-step.active .xray-step-num {
+  color: var(--amber-light);
+}
+@media (max-width: 1024px) {
+  .xray-layout { grid-template-columns: 1fr; }
+  .xray-sticky { position: static; }
+  .xray-step { min-height: auto; }
+}
+@media (max-width: 768px) {
+  .xray-sticky model-viewer { height: 340px; }
+}
+
   </style>
 </head>
 <body>
@@ -668,6 +824,7 @@ button { font-family: inherit; }
 
         <ul class="nav-menu" id="navMenu">
           <li><a href="#vitrin-3d" class="nav-link" data-i18n="nav_3d">3D Vitrin</a></li>
+          <li><a href="#ic-donanim" class="nav-link" data-i18n="nav_xray">İç Donanım</a></li>
           <li><a href="#ozellikler" class="nav-link" data-i18n="nav_features">Özellikler</a></li>
           <li><a href="#hakkinda" class="nav-link" data-i18n="nav_about">Hakkımızda</a></li>
           <li><a href="#sss" class="nav-link" data-i18n="nav_faq">S.S.S.</a></li>
@@ -716,6 +873,11 @@ button { font-family: inherit; }
               <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               <span class="listen-label">Sesli Tanıtımı Dinle</span>
             </button>
+          </div>
+
+          <div class="launch-notice" role="status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="launch_notice">Yoldaş en yakın sürede hizmetinizde olacaktır.</span>
           </div>
 
           <div class="hero-badges">
@@ -853,6 +1015,83 @@ button { font-family: inherit; }
         </div>
       </div>
     </section>
+    <!-- 5B. Kaydırdıkça Açılan 3D İç Donanım Vitrini -->
+    <section id="ic-donanim" class="section" aria-label="İç Donanım Patlatılmış 3D İnceleme" data-i18n-aria="xray_aria">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="xray_kicker">Patlatılmış 3D İç Mimari</span>
+          <h2 class="section-title" data-i18n="xray_title">Gözlüğün İçinde Ne Var, Ne Yok Görün</h2>
+          <p class="section-subtitle" data-i18n="xray_subtitle">
+            Sayfayı aşağı kaydırdıkça sap kapakları açılır; işlemci PCB’si, 4G LTE/GPS modülü, batarya, çift MEMS mikrofon, burun kara buz/zemin sensörü ve kaş içi FPC köprü tek tek ortaya çıkar.
+          </p>
+        </div>
+
+        <div class="xray-layout">
+          <div class="glass-card xray-sticky">
+            <div class="xray-stage-top">
+              <div class="stage-hint" data-i18n="xray_hint">Kaydır: Parçaları Aç • Sürükle: 360° Döndür</div>
+              <div class="xray-pct-badge" id="xrayPctBadge" aria-live="polite">%0</div>
+              <model-viewer
+                id="explodedViewer"
+                src="models/yoldas_ic_donanim.glb"
+                alt="Sesli Yoldaş akıllı gözlüğün kaydırdıkça açılan patlatılmış 3D iç donanım modeli"
+                camera-controls
+                shadow-intensity="1.2"
+                shadow-softness="0.85"
+                exposure="1.2"
+                environment-image="neutral"
+                tone-mapping="aces"
+                camera-orbit="-32deg 74deg auto"
+                min-camera-orbit="auto auto 0.14m"
+                max-camera-orbit="auto auto 0.95m"
+                interaction-prompt="none"
+                loading="lazy"
+              ></model-viewer>
+            </div>
+            <div class="xray-controls">
+              <div class="xray-slider-row">
+                <label class="xray-slider-label" for="xraySlider" data-i18n="xray_slider_label">Açılım Oranı</label>
+                <input id="xraySlider" class="xray-slider" type="range" min="0" max="100" value="0" aria-label="İç donanım açılım oranı">
+                <button type="button" class="cam-btn" id="xrayToggleBtn">Tüm Parçaları Aç</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="xray-steps" id="xraySteps">
+            <article class="glass-card xray-step active" tabindex="0" data-progress="0.18" data-orbit="-32deg 74deg auto">
+              <span class="xray-step-num">01 • %18</span>
+              <h3 data-i18n="xray_s1_t">Yan Kapaklar &amp; IP67 Ultrasonik Kapsüller</h3>
+              <p data-i18n="xray_s1_d">Sağ ve soldaki 1.4 mm RF-geçirgen yan kapaklar ile 1.8 mm kapalı yüzlü ultrasonik sensör kapsülleri dışarı açılarak gövde içi servis haznesini görünür kılar.</p>
+            </article>
+
+            <article class="glass-card xray-step" tabindex="0" data-progress="0.44" data-orbit="-76deg 78deg auto">
+              <span class="xray-step-num">02 • %44</span>
+              <h3 data-i18n="xray_s2_t">Sol Sap: İşlemci, Ses &amp; 3’lü Buton</h3>
+              <p data-i18n="xray_s2_d">Özel 4-katmanlı işlemci PCB’si, ARM Cortex SoC, Wi-Fi 6 RF kalkanı, WM8960 ses kodeği, çift MEMS mikrofon, üstteki 3 dokunsal buton ve ayarlanabilir kulak içi kulaklık.</p>
+            </article>
+
+            <article class="glass-card xray-step" tabindex="0" data-progress="0.66" data-orbit="76deg 78deg auto">
+              <span class="xray-step-num">03 • %66</span>
+              <h3 data-i18n="xray_s3_t">Sağ Sap: 4G LTE, GPS, Pil &amp; Titreşim</h3>
+              <p data-i18n="xray_s3_d">4G LTE + GPS modem kartı, Nano-SIM yuvası, FPC anten, Li-Po pil, BMS güç çipi, LRA titreşim motoru, 4-pin pogo-pin kontaklar ve kemik iletimli hoparlör.</p>
+            </article>
+
+            <article class="glass-card xray-step" tabindex="0" data-progress="0.86" data-orbit="10deg 86deg auto">
+              <span class="xray-step-num">04 • %86</span>
+              <h3 data-i18n="xray_s4_t">Ön Optik &amp; Burun Kara Buz Sensörü</h3>
+              <p data-i18n="xray_s4_d">Siyah UV400 camlar, ikiz köşe optikleri (solda 12 MP kamera, sağda lazer ToF + halka gece LED) ve burun köprüsü altında 35° aşağı bakan MLX90614 + VL53L5CX sensör modülü.</p>
+            </article>
+
+            <article class="glass-card xray-step" tabindex="0" data-progress="1.00" data-orbit="-28deg 62deg auto">
+              <span class="xray-step-num">05 • %100</span>
+              <h3 data-i18n="xray_s5_t">Kaş İçi Kapton FPC Köprü &amp; Tam Açılım</h3>
+              <p data-i18n="xray_s5_d">Sol işlemci sapını, ön kamera/sensör hattını ve sağ 4G/batarya sapını tek parça kaş kavisinden bağlayan esnek Kapton FPC şerit ile tüm mimari aynı anda açık.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. Bento Glass Özellikler Grisi -->
     <section id="ozellikler" class="section">
       <div class="container">
@@ -975,6 +1214,11 @@ button { font-family: inherit; }
           <p class="section-subtitle" data-i18n="team_subtitle">
             Satın alma ve ön sipariş için satış departmanımızla, proje hakkında detaylı teknik bilgi veya yatırım görüşmeleri için kurucu yazılım ve gömülü sistem ekibimizle doğrudan görüşün.
           </p>
+        </div>
+
+        <div class="launch-notice launch-notice-center reveal" role="status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="launch_notice">Yoldaş en yakın sürede hizmetinizde olacaktır.</span>
         </div>
 
         <div class="filter-bar reveal" role="group" aria-label="Departman Filtresi" data-i18n-aria="filter_aria">
@@ -1233,6 +1477,7 @@ const I18N = {
     logo_alt: 'Sesli Yoldaş Amblemi',
     brand_sub: 'Türkçe Konuşan Akıllı Gözlük',
     nav_3d: '3D Vitrin',
+    nav_xray: 'İç Donanım',
     nav_features: 'Özellikler',
     nav_about: 'Hakkımızda',
     nav_faq: 'S.S.S.',
@@ -1362,6 +1607,25 @@ const I18N = {
     dock_title: 'Sesli Yoldaş • Gemini Ses',
     dock_progress_title: 'İlerletmek için tıklayın',
     dock_close_aria: 'Oynatıcıyı kapat',
+    launch_notice: 'Yoldaş en yakın sürede hizmetinizde olacaktır.',
+    xray_aria: 'İç Donanım Patlatılmış 3D İnceleme',
+    xray_kicker: 'Patlatılmış 3D İç Mimari',
+    xray_title: 'Gözlüğün İçinde Ne Var, Ne Yok Görün',
+    xray_subtitle: 'Sayfayı aşağı kaydırdıkça sap kapakları açılır; işlemci PCB’si, 4G LTE/GPS modülü, batarya, çift MEMS mikrofon, burun kara buz/zemin sensörü ve kaş içi FPC köprü tek tek ortaya çıkar.',
+    xray_hint: 'Kaydır: Parçaları Aç • Sürükle: 360° Döndür',
+    xray_slider_label: 'Açılım Oranı',
+    xray_open_all: 'Tüm Parçaları Aç',
+    xray_close_all: 'Parçaları Kapat',
+    xray_s1_t: 'Yan Kapaklar & IP67 Ultrasonik Kapsüller',
+    xray_s1_d: 'Sağ ve soldaki 1.4 mm RF-geçirgen yan kapaklar ile 1.8 mm kapalı yüzlü ultrasonik sensör kapsülleri dışarı açılarak gövde içi servis haznesini görünür kılar.',
+    xray_s2_t: 'Sol Sap: İşlemci, Ses & 3’lü Buton',
+    xray_s2_d: 'Özel 4-katmanlı işlemci PCB’si, ARM Cortex SoC, Wi-Fi 6 RF kalkanı, WM8960 ses kodeği, çift MEMS mikrofon, üstteki 3 dokunsal buton ve ayarlanabilir kulak içi kulaklık.',
+    xray_s3_t: 'Sağ Sap: 4G LTE, GPS, Pil & Titreşim',
+    xray_s3_d: '4G LTE + GPS modem kartı, Nano-SIM yuvası, FPC anten, Li-Po pil, BMS güç çipi, LRA titreşim motoru, 4-pin pogo-pin kontaklar ve kemik iletimli hoparlör.',
+    xray_s4_t: 'Ön Optik & Burun Kara Buz Sensörü',
+    xray_s4_d: 'Siyah UV400 camlar, ikiz köşe optikleri (solda 12 MP kamera, sağda lazer ToF + halka gece LED) ve burun köprüsü altında 35° aşağı bakan MLX90614 + VL53L5CX sensör modülü.',
+    xray_s5_t: 'Kaş İçi Kapton FPC Köprü & Tam Açılım',
+    xray_s5_d: 'Sol işlemci sapını, ön kamera/sensör hattını ve sağ 4G/batarya sapını tek parça kaş kavisinden bağlayan esnek Kapton FPC şerit ile tüm mimari aynı anda açık.',
     modal_default_title: 'Bilgilendirme',
     modal_close: 'Kapat',
   },
@@ -1401,6 +1665,7 @@ const I18N = {
     logo_alt: 'Sesli Yoldaş Emblem',
     brand_sub: 'AI Voice Smart Glasses',
     nav_3d: '3D Showcase',
+    nav_xray: 'Inside Hardware',
     nav_features: 'Features',
     nav_about: 'About Us',
     nav_faq: 'FAQ',
@@ -1530,6 +1795,25 @@ const I18N = {
     dock_title: 'Sesli Yoldaş • Gemini Audio',
     dock_progress_title: 'Click to seek',
     dock_close_aria: 'Close player',
+    launch_notice: 'Yoldaş will be at your service very soon.',
+    xray_aria: 'Exploded 3D Internal Hardware View',
+    xray_kicker: 'Exploded 3D Architecture',
+    xray_title: 'See Everything Inside the Glasses',
+    xray_subtitle: 'Scroll down to open the temple covers and reveal the custom processor PCB, 4G LTE/GPS module, battery, dual MEMS mics, nose black-ice/ground sensor, and brow FPC bridge.',
+    xray_hint: 'Scroll: Explode Parts • Drag: Rotate 360°',
+    xray_slider_label: 'Explode Amount',
+    xray_open_all: 'Open All Parts',
+    xray_close_all: 'Close Parts',
+    xray_s1_t: 'Side Covers & IP67 Ultrasonic Pods',
+    xray_s1_d: 'The 1.4 mm RF-transparent side covers and 1.8 mm sealed ultrasonic pods slide outward to expose both internal service bays.',
+    xray_s2_t: 'Left Temple: Processor, Audio & 3 Buttons',
+    xray_s2_d: 'Custom 4-layer processor PCB, ARM Cortex SoC, Wi-Fi 6 RF shield, WM8960 audio codec, dual MEMS microphones, 3 tactile buttons, and adjustable in-ear stem.',
+    xray_s3_t: 'Right Temple: 4G LTE, GPS, Battery & Haptics',
+    xray_s3_d: '4G LTE + GPS modem PCB, Nano-SIM tray, FPC antenna, Li-Po battery, BMS power IC, LRA haptic coin, 4-pin pogo-pin contacts, and bone-conduction speaker.',
+    xray_s4_t: 'Front Optics & Nose Surface Sensor',
+    xray_s4_d: 'Deep black UV400 lenses, twin corner optics (12 MP camera left, laser ToF + night halo LED right), and the hidden 35° downward MLX90614 + VL53L5CX nose pod.',
+    xray_s5_t: 'Brow Kapton FPC Bridge & Full Reveal',
+    xray_s5_d: 'A flexible Kapton FPC ribbon routed along the brow arch connects left compute, front optics, and right 4G/battery temples in full exploded view.',
     modal_default_title: 'Information',
     modal_close: 'Close',
   },
@@ -1569,6 +1853,7 @@ const I18N = {
     logo_alt: 'Sesli Yoldaş Emblem',
     brand_sub: 'KI-Sprach-Smartbrille',
     nav_3d: '3D-Showcase',
+    nav_xray: 'Innenleben',
     nav_features: 'Funktionen',
     nav_about: 'Über uns',
     nav_faq: 'FAQ',
@@ -1698,6 +1983,25 @@ const I18N = {
     dock_title: 'Sesli Yoldaş • Gemini Audio',
     dock_progress_title: 'Zum Spulen klicken',
     dock_close_aria: 'Player schließen',
+    launch_notice: 'Yoldaş steht Ihnen in Kürze zur Verfügung.',
+    xray_aria: 'Explosionsansicht der 3D-Innenhardware',
+    xray_kicker: '3D-Explosionsarchitektur',
+    xray_title: 'Sehen Sie jedes Bauteil im Inneren',
+    xray_subtitle: 'Beim Scrollen öffnen sich die Bügelabdeckungen und geben Prozessor-PCB, 4G-LTE/GPS-Modul, Akku, duale MEMS-Mikrofone, Nasen-Bodensensor und FPC-Brücke frei.',
+    xray_hint: 'Scrollen: Öffnen • Ziehen: 360° drehen',
+    xray_slider_label: 'Öffnungsgrad',
+    xray_open_all: 'Alle Teile öffnen',
+    xray_close_all: 'Teile schließen',
+    xray_s1_t: 'Abdeckungen & IP67-Ultraschallkapseln',
+    xray_s1_d: 'Die 1,4 mm starken HF-durchlässigen Seitenabdeckungen und 1,8 mm Ultraschallkapseln öffnen den Blick in beide Servicekammern.',
+    xray_s2_t: 'Linker Bügel: Prozessor, Audio & 3 Tasten',
+    xray_s2_d: '4-lagiges Prozessor-PCB, ARM Cortex SoC, Wi-Fi-6-Abschirmung, WM8960-Codec, duale MEMS-Mikrofone, 3 taktile Tasten und verstellbarer Ohrhörer.',
+    xray_s3_t: 'Rechter Bügel: 4G LTE, GPS, Akku & Haptik',
+    xray_s3_d: '4G-LTE/GPS-Modem, Nano-SIM-Slot, FPC-Antenne, Li-Po-Akku, BMS-Power-IC, LRA-Vibrationsmotor, 4-Pin-Pogo-Pins und Knochenschall-Wandler.',
+    xray_s4_t: 'Frontoptik & Nasen-Eissensor',
+    xray_s4_d: 'Schwarze UV400-Gläser, symmetrische Eckoptiken (12-MP-Kamera links, ToF + Nacht-LED rechts) und das versteckte MLX90614 + VL53L5CX Modul im Nasensteg.',
+    xray_s5_t: 'Kapton-FPC-Brücke & Gesamtansicht',
+    xray_s5_d: 'Das flexible Kapton-FPC-Band entlang des Brauenbogens verbindet beide Bügel und die Frontsensorik in vollständiger Explosionsansicht.',
     modal_default_title: 'Informationen',
     modal_close: 'Schließen',
   },
@@ -1737,6 +2041,7 @@ const I18N = {
     logo_alt: 'Emblème Sesli Yoldaş',
     brand_sub: 'Lunettes vocales IA',
     nav_3d: 'Vitrine 3D',
+    nav_xray: 'Architecture',
     nav_features: 'Fonctions',
     nav_about: 'À propos',
     nav_faq: 'FAQ',
@@ -1866,6 +2171,25 @@ const I18N = {
     dock_title: 'Sesli Yoldaş • Gemini Audio',
     dock_progress_title: 'Cliquer pour avancer',
     dock_close_aria: 'Fermer le lecteur',
+    launch_notice: 'Yoldaş sera très prochainement à votre service.',
+    xray_aria: 'Vue éclatée 3D des composants internes',
+    xray_kicker: 'Architecture 3D éclatée',
+    xray_title: 'Découvrez tout ce qui est intégré',
+    xray_subtitle: 'Faites défiler pour ouvrir les capots des branches et révéler le PCB processeur, le module 4G LTE/GPS, la batterie, les micros MEMS, le capteur nasal et le ruban FPC.',
+    xray_hint: 'Défiler : ouvrir • Glisser : tourner 360°',
+    xray_slider_label: 'Ouverture',
+    xray_open_all: 'Tout ouvrir',
+    xray_close_all: 'Refermer',
+    xray_s1_t: 'Capots latéraux & capsules IP67',
+    xray_s1_d: 'Les capots latéraux de 1,4 mm transparents aux ondes RF et les capsules ultrasons de 1,8 mm s’écartent pour dévoiler les compartiments internes.',
+    xray_s2_t: 'Branche gauche : Calcul, audio & 3 boutons',
+    xray_s2_d: 'PCB 4 couches sur mesure, SoC ARM Cortex, blindage Wi-Fi 6, codec WM8960, doubles micros MEMS, 3 boutons tactiles et écouteur réglable.',
+    xray_s3_t: 'Branche droite : 4G LTE, GPS, batterie',
+    xray_s3_d: 'Modem 4G LTE + GPS, tiroir Nano-SIM, antenne FPC, batterie Li-Po, puce BMS, moteur haptique LRA, pogo-pins 4 broches et conduction osseuse.',
+    xray_s4_t: 'Optiques frontales & capteur nasal',
+    xray_s4_d: 'Verres noirs UV400, optiques jumelles (caméra 12 MP à gauche, ToF + halo LED à droite) et module MLX90614 + VL53L5CX incliné à 35° sous le pont nasal.',
+    xray_s5_t: 'Pont FPC Kapton & vue complète',
+    xray_s5_d: 'Un ruban FPC Kapton longeant l’arcade sourcilière relie le processeur gauche, les optiques et la branche 4G/batterie droite en vue éclatée complète.',
     modal_default_title: 'Informations',
     modal_close: 'Fermer',
   },
@@ -1905,6 +2229,7 @@ const I18N = {
     logo_alt: 'Sesli Yoldaş ロゴ',
     brand_sub: 'AI 音声スマートグラス',
     nav_3d: '3D 展示',
+    nav_xray: '内部構造',
     nav_features: '機能',
     nav_about: '私たちについて',
     nav_faq: 'よくある質問',
@@ -2034,6 +2359,25 @@ const I18N = {
     dock_title: 'Sesli Yoldaş • Gemini Audio',
     dock_progress_title: 'クリックしてシーク',
     dock_close_aria: 'プレーヤーを閉じる',
+    launch_notice: 'Yoldaş はまもなく皆さまのもとへお届けいたします。',
+    xray_aria: '内部ハードウェア 3D 分解ビュー',
+    xray_kicker: '3D 分解アーキテクチャ',
+    xray_title: 'フレーム内部の構造をすべて見る',
+    xray_subtitle: '下にスクロールするとテンプルカバーが開き、プロセッサ PCB、4G LTE/GPS、バッテリー、デュアル MEMS マイク、ノーズ路面センサー、FPC リボンが順番に現れます。',
+    xray_hint: 'スクロール: 分解 • ドラッグ: 360° 回転',
+    xray_slider_label: '展開率',
+    xray_open_all: 'すべて開く',
+    xray_close_all: '閉じる',
+    xray_s1_t: 'サイドカバー & IP67 超音波ポッド',
+    xray_s1_d: '1.4 mm の電波透過サイドカバーと 1.8 mm 密閉型超音波センサーポッドが外側に開き、内部収納ベイを確認できます。',
+    xray_s2_t: '左テンプル: 演算・音声・3ボタン',
+    xray_s2_d: '専用 4 層 PCB、ARM Cortex SoC、Wi-Fi 6 シールド、WM8960 音声コーデック、デュアル MEMS マイク、触覚 3 ボタン、可動イヤホン。',
+    xray_s3_t: '右テンプル: 4G LTE・GPS・電池',
+    xray_s3_d: '4G LTE + GPS モデム、Nano-SIM スロット、FPC アンテナ、Li-Po バッテリー、BMS IC、LRA 振動モーター、4 ピン充電端子、骨伝導ユニット。',
+    xray_s4_t: '前面光学 & ノーズ凍結センサー',
+    xray_s4_d: 'ブラック UV400 レンズ、左右対称コーナー光学（左 12 MP カメラ・右 ToF + LED）、ノーズ下 35° 下向き MLX90614 + VL53L5CX モジュール。',
+    xray_s5_t: '眉部 Kapton FPC リボン & 全展開',
+    xray_s5_d: '眉ラインに沿ったフレキシブル FPC リボンが左右のテンプルと前面センサーを接続し、全体構造を一望できます。
     modal_default_title: 'ご案内',
     modal_close: '閉じる',
   },
@@ -2594,6 +2938,137 @@ function setup3DShowcase() {
   }
 }
 
+/* 4B. Kaydırdıkça Açılan 3D İç Donanım (Patlatılmış Görünüm) */
+function setupExplodedScroll() {
+  const viewer = document.getElementById('explodedViewer');
+  const slider = document.getElementById('xraySlider');
+  const pctBadge = document.getElementById('xrayPctBadge');
+  const toggleBtn = document.getElementById('xrayToggleBtn');
+  const stepsWrap = document.getElementById('xraySteps');
+  const stepCards = Array.from(document.querySelectorAll('.xray-step'));
+  if (!viewer || !stepsWrap || !stepCards.length) return;
+
+  let progress = 0;
+  let activeIdx = 0;
+  let manualLock = false;
+  let manualLockScrollY = 0;
+  let userDragging = false;
+  let animReady = false;
+  let rafPending = false;
+
+  const ensureAnim = () => {
+    const anims = viewer.availableAnimations || [];
+    if (anims.length && viewer.animationName !== anims[0]) {
+      viewer.animationName = anims[0];
+    }
+    if (typeof viewer.pause === 'function') viewer.pause();
+    animReady = anims.length > 0;
+  };
+
+  const applyProgress = (rawP, opts = {}) => {
+    const p = Math.max(0, Math.min(1, rawP));
+    progress = p;
+    const pct = Math.round(p * 100);
+    if (slider && !opts.fromSlider) slider.value = String(pct);
+    if (pctBadge) pctBadge.textContent = `%${pct}`;
+    if (toggleBtn) toggleBtn.textContent = p >= 0.5 ? t('xray_close_all') : t('xray_open_all');
+
+    if (animReady || (viewer.availableAnimations || []).length) {
+      ensureAnim();
+      const dur = viewer.duration || 2.5;
+      viewer.currentTime = p * dur;
+    }
+
+    let bestIdx = 0;
+    let bestDiff = 9;
+    stepCards.forEach((card, idx) => {
+      const targetP = parseFloat(card.dataset.progress || '0');
+      const d = Math.abs(targetP - p);
+      if (d < bestDiff) {
+        bestDiff = d;
+        bestIdx = idx;
+      }
+    });
+    const changed = bestIdx !== activeIdx;
+    activeIdx = bestIdx;
+    stepCards.forEach((c, idx) => c.classList.toggle('active', idx === bestIdx));
+
+    if ((changed || opts.forceOrbit) && !userDragging) {
+      const orb = stepCards[bestIdx].dataset.orbit;
+      if (orb) viewer.cameraOrbit = orb;
+    }
+  };
+
+  viewer.addEventListener('load', () => {
+    ensureAnim();
+    applyProgress(progress, { forceOrbit: false });
+  });
+  viewer.addEventListener('pointerdown', () => { userDragging = true; });
+  window.addEventListener('pointerup', () => { userDragging = false; });
+
+  window.__refreshXrayLang = () => {
+    if (toggleBtn) toggleBtn.textContent = progress >= 0.5 ? t('xray_close_all') : t('xray_open_all');
+  };
+
+  if (slider) {
+    slider.addEventListener('input', () => {
+      manualLock = true;
+      manualLockScrollY = window.scrollY;
+      applyProgress(parseFloat(slider.value) / 100, { fromSlider: true });
+    });
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      manualLock = true;
+      manualLockScrollY = window.scrollY;
+      const next = progress >= 0.5 ? 0 : 1;
+      applyProgress(next, { forceOrbit: true });
+    });
+  }
+
+  stepCards.forEach((card) => {
+    const activate = () => {
+      manualLock = true;
+      manualLockScrollY = window.scrollY;
+      applyProgress(parseFloat(card.dataset.progress || '0'), { forceOrbit: true });
+    };
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  const updateFromScroll = () => {
+    rafPending = false;
+    if (manualLock) {
+      if (Math.abs(window.scrollY - manualLockScrollY) > 90) {
+        manualLock = false;
+      } else {
+        return;
+      }
+    }
+    const rect = stepsWrap.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const total = Math.max(1, rect.height - vh * 0.45);
+    const passed = vh * 0.52 - rect.top;
+    const p = Math.max(0, Math.min(1, passed / total));
+    if (rect.bottom > 0 && rect.top < vh) {
+      applyProgress(p);
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(updateFromScroll);
+    }
+  }, { passive: true });
+}
+
 /* 5. Departman Filtresi (Satın Alma / Proje & Yatırım) */
 function setupDepartmentFilter() {
   const pills = document.querySelectorAll('.filter-pill');
@@ -2835,6 +3310,7 @@ function applyLanguage(lang, opts = {}) {
   });
 
   if (typeof window.__refresh3DLang === 'function') window.__refresh3DLang();
+  if (typeof window.__refreshXrayLang === 'function') window.__refreshXrayLang();
   if (typeof window.__refreshAudioLang === 'function') window.__refreshAudioLang(true);
   if (typeof window.__refreshLegalLang === 'function') window.__refreshLegalLang();
 
@@ -2877,6 +3353,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupAccessibility();
   setupScrollEffects();
   setup3DShowcase();
+  setupExplodedScroll();
   setupDepartmentFilter();
   setupNavigation();
   setupFaqAccordion();
